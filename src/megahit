@@ -21,6 +21,7 @@
 
 
 import getopt
+import gzip
 import json
 import logging
 import multiprocessing
@@ -660,9 +661,50 @@ def remove_temp_after_assemble(kmer_k):
         remove_if_exists(graph_prefix(kmer_k) + '.sdbg.' + str(i))
 
 
+def is_reliable_gzip(tool):
+    """check that a tool decompresses concatenated gzip files and detects broken ones,
+    otherwise reads may be lost silently"""
+    chunks = [os.urandom(200000).hex().encode() for _ in range(3)]
+    members = [gzip.compress(chunk, 1) for chunk in chunks]
+    bad_crc = bytearray(members[0])
+    bad_crc[-8] ^= 0xFF
+    test_file = os.path.join(opt.temp_dir, 'gzip_test.gz')
+
+    def decompress(content):
+        with open(test_file, 'wb') as f:
+            f.write(content)
+        p = subprocess.run([tool, '-cd', test_file], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        return p.returncode, p.stdout
+
+    try:
+        return decompress(b''.join(members)) == (0, b''.join(chunks)) and \
+            decompress(members[0][:-1000])[0] != 0 and \
+            decompress(bytes(bad_crc))[0] != 0
+    except OSError:
+        return False
+    finally:
+        remove_if_exists(test_file)
+
+
+_gzip_tool = None
+
+
+def gzip_tool():
+    """the fastest reliable gzip decompressor available"""
+    global _gzip_tool
+    if _gzip_tool is None:
+        _gzip_tool = 'gzip'
+        for tool in ['igzip', 'pigz']:
+            if shutil.which(tool) and is_reliable_gzip(tool):
+                _gzip_tool = tool
+                break
+        logger.info('Using %s to decompress .gz files' % _gzip_tool)
+    return _gzip_tool
+
+
 def inpipe_cmd(file_name):
     if file_name.endswith('.gz'):
-        return 'gzip -cd ' + file_name
+        return gzip_tool() + ' -cd ' + file_name
     elif file_name.endswith('.bz2'):
         return 'bzip2 -cd ' + file_name
     else:

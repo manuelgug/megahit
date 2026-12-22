@@ -22,7 +22,6 @@
 #include "sdbg_pruning.h"
 #include <algorithm>
 #include <cassert>
-#include <algorithm>
 #include <cmath>
 #include <queue>
 #include <unordered_set>
