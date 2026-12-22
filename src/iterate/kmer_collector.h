@@ -79,24 +79,24 @@ class KmerCollector {
   size_t size() const {
     size_t ret = 0;
     for (const auto &shard : shards_) {
-      ret += shard.set.size();
+      ret += shard.map.size();
     }
     return ret;
   }
 
   void FlushToFile() {
     for (const auto &shard : shards_) {
-      for (const auto &item : shard.set) {
-        WriteToFile(item.kmer, item.aux);
+      for (const auto &item : shard.map) {
+        WriteToFile(item.first, item.second);
       }
     }
   }
 
  private:
-  using hash_set = phmap::flat_hash_set<kmer_plus, KmerHash>;
+  using hash_map = phmap::flat_hash_map<KmerType, mul_t, KmerHash>;
   struct Shard {
     SpinLock lock;
-    hash_set set;
+    hash_map map;
   };
   static const unsigned kLogNumShards = 12;
   static const unsigned kNumShards = 1u << kLogNumShards;
@@ -113,15 +113,22 @@ class KmerCollector {
   void Prefetch(size_t hash) {
     auto &shard = GetShard(hash);
     std::lock_guard<SpinLock> lk(shard.lock);
-    shard.set.prefetch_hash(hash);
+    shard.map.prefetch_hash(hash);
   }
 
   void Insert(const kmer_plus &value, size_t hash) {
     auto &shard = GetShard(hash);
     std::lock_guard<SpinLock> lk(shard.lock);
-    shard.set.lazy_emplace_with_hash(
-        value, hash,
-        [&value](const typename hash_set::constructor &ctor) { ctor(value); });
+    auto iter = shard.map.lazy_emplace_with_hash(
+        value.kmer, hash,
+        [&value](const typename hash_map::constructor &ctor) {
+          ctor(value.kmer, value.aux);
+        });
+    // reads may disagree on the multiplicity, as the flanks they cover differ.
+    // Keep the maximum to be independent of the order of insertion
+    if (iter->second < value.aux) {
+      iter->second = value.aux;
+    }
   }
 
   void WriteToFile(const KmerType &kmer, mul_t mul) {

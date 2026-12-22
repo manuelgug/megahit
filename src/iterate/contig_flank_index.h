@@ -7,6 +7,7 @@
 
 #include <sdbg/sdbg_def.h>
 #include <utils/utils.h>
+#include <tuple>
 #include "parallel_hashmap/phmap.h"
 #include "sequence/kmer_plus.h"
 #include "sequence/sequence_package.h"
@@ -60,14 +61,18 @@ class ContigFlankIndex {
 
         {
           std::lock_guard<SpinLock> lk(lock);
-          auto res = hash_index_.emplace(kmer, FlankInfo{ext_seq, ext_len});
+          const FlankInfo info{ext_seq, ext_len, mul[i]};
+          auto res = hash_index_.emplace(kmer, info);
           if (!res.second) {
-            auto old_len = res.first->aux.ext_len;
-            auto old_seq = res.first->aux.ext_seq;
-            if (old_len < ext_len ||
-                (old_len == ext_len && old_seq < ext_seq)) {
+            // break ties by all fields, so that the result does not depend on
+            // the order of insertion
+            uint64_t old_seq = res.first->aux.ext_seq;
+            unsigned old_len = res.first->aux.ext_len;
+            float old_mul = res.first->aux.mul;
+            if (std::tie(old_len, old_seq, old_mul) <
+                std::tie(ext_len, ext_seq, mul[i])) {
               hash_index_.erase(res.first);
-              res = hash_index_.emplace(kmer, FlankInfo{ext_seq, ext_len});
+              res = hash_index_.emplace(kmer, info);
               assert(res.second);
             }
           }
