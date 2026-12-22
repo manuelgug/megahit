@@ -136,11 +136,11 @@ static bool ReadReadsAndProcessKernel(const LocalAsmOption &opt,
     num_aligned_reads += index.FindNextKmersFromReads(read_pkg, &collector);
     num_total_reads += read_pkg.seq_count();
     xinfo("Processed: {}, aligned: {}. Iterative edges: {}\n", num_total_reads,
-          num_aligned_reads, collector.collection().size());
+          num_aligned_reads, collector.size());
   }
   collector.FlushToFile();
   xinfo("Total: {}, aligned: {}. Iterative edges: {}\n", num_total_reads,
-        num_aligned_reads, collector.collection().size());
+        num_aligned_reads, collector.size());
   return true;
 }
 
