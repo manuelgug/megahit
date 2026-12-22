@@ -399,10 +399,10 @@ void Read2SdbgS1::Lv2Postprocess(int64_t from, int64_t to, int thread,
         break;
       }
 
-      auto read_info = ComposeUint64(first_item + words_per_substr_);
+      uint32_t *cur_item = substr + end_idx * (2 + words_per_substr_);
+      auto read_info = ComposeUint64(cur_item + words_per_substr_);
       uint8_t prev_and_next = ExtractPrevNext(read_info);
-      uint8_t head_and_tail = ExtractHeadTail(
-          substr + end_idx * (words_per_substr_ + 2), 1, words_per_substr_);
+      uint8_t head_and_tail = ExtractHeadTail(cur_item, 1, words_per_substr_);
       count_prev_head[prev_and_next >> 3][head_and_tail >> 3]++;
       count_tail_next[head_and_tail & 7][prev_and_next & 7]++;
       count_head_tail[head_and_tail]++;
