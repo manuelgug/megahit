@@ -151,16 +151,37 @@ MappingRecord HashMapper::TryMap(const SeqPackage::SeqView &seq_view) const {
   TKmer kmer_r = kmer_f;
   kmer_r.ReverseComplement(seed_kmer_size_);
 
+  // hash a batch of seeds and prefetch their slots before probing
+  static const int kBatch = 64;
+  struct Seed {
+    TKmer kmer;
+    size_t hash;
+    uint8_t strand;
+  };
+  std::array<Seed, kBatch> seeds;
+  int batch_begin = seed_kmer_size_ - 1, batch_end = batch_begin;
+
   for (int i = seed_kmer_size_ - 1; i < len; ++i) {
-    if (i >= seed_kmer_size_) {
-      uint8_t ch = seq_view.base_at(i);
-      kmer_f.ShiftAppend(ch, seed_kmer_size_);
-      kmer_r.ShiftPreappend(3 - ch, seed_kmer_size_);
+    if (i == batch_end) {
+      batch_begin = i;
+      batch_end = std::min(len, i + kBatch);
+      for (int j = batch_begin; j < batch_end; ++j) {
+        if (j >= seed_kmer_size_) {
+          uint8_t ch = seq_view.base_at(j);
+          kmer_f.ShiftAppend(ch, seed_kmer_size_);
+          kmer_r.ShiftPreappend(3 - ch, seed_kmer_size_);
+        }
+        auto &seed = seeds[j - batch_begin];
+        seed.strand = kmer_f.cmp(kmer_r, seed_kmer_size_) <= 0 ? 0 : 1;
+        seed.kmer = seed.strand == 0 ? kmer_f : kmer_r;
+        seed.hash = phmap::phmap_mix<sizeof(size_t)>()(KmerHash()(seed.kmer));
+        index_.prefetch_hash(seed.hash);
+      }
     }
 
-    uint8_t query_strand = kmer_f.cmp(kmer_r, seed_kmer_size_) <= 0 ? 0 : 1;
-
-    auto iter = index_.find(query_strand == 0 ? kmer_f : kmer_r);
+    const auto &seed = seeds[i - batch_begin];
+    uint8_t query_strand = seed.strand;
+    auto iter = index_.find(seed.kmer, seed.hash);
 
     if (iter == index_.end() || (iter->second >> 63) != 0) {
       continue;
