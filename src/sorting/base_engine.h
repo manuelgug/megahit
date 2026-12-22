@@ -43,7 +43,6 @@ class BaseSequenceSortingEngine {
  private:
   unsigned lv1_start_bucket_{}, lv1_end_bucket_{};
   int64_t lv1_num_items_{};
-  std::vector<bool> cur_lv1_buckets_;
   std::vector<int64_t> lv1_special_offsets_;
   std::vector<uint32_t> lv1_offsets_;
   std::mutex special_item_lock_;
@@ -75,7 +74,6 @@ class BaseSequenceSortingEngine {
   std::vector<ThreadMeta> thread_meta_;
   std::array<int64_t, kNumBuckets> bucket_sizes_{};
   std::array<unsigned, kNumBuckets> bucket_real_id{};
-  std::array<unsigned, kNumBuckets> bucket_rank_{};
 
  protected:
   using SubstrPtr = std::vector<uint32_t>::iterator;
