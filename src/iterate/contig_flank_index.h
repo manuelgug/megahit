@@ -178,15 +178,20 @@ class ContigFlankIndex {
           }
         }
 
-        for (unsigned j = 1; j + k_ + 1 <= length; ++j) {
-          kmer_mul[j] += kmer_mul[j - 1];
-        }
-
         typename CollectorType::kmer_type new_kmer, new_rkmer;
 
-        for (unsigned accumulated_len = 0, j = 0, end_pos = 0; j + k_ < length;
-             ++j) {
+        for (unsigned accumulated_len = 0, min_pos = 0, j = 0, end_pos = 0;
+             j + k_ < length; ++j) {
           accumulated_len = kmer_exist[j] ? accumulated_len + 1 : 0;
+          // position of the least frequent (k+1)-mer of the new k-mer
+          if (j > step_ && min_pos < j - step_) {
+            min_pos = j - step_;
+            for (unsigned p = min_pos + 1; p <= j; ++p) {
+              min_pos = kmer_mul[p] <= kmer_mul[min_pos] ? p : min_pos;
+            }
+          } else if (kmer_mul[j] <= kmer_mul[min_pos]) {
+            min_pos = j;
+          }
           if (accumulated_len >= step_ + 1) {
             unsigned target_end = j + k_ + 1;
             if (end_pos + 8 < target_end) {
@@ -208,9 +213,9 @@ class ContigFlankIndex {
               new_rkmer = new_kmer;
               new_rkmer.ReverseComplement(k_ + step_ + 1);
             }
-            float mul =
-                (kmer_mul[j] - (j >= step_ + 1 ? kmer_mul[j - (step_ + 1)] : 0)) /
-                (step_ + 1);
+            // A k-mer is not more frequent than any part of it. The mean of the
+            // parts would hide errors between two contigs of high multiplicity
+            const float mul = kmer_mul[min_pos];
             assert(mul <= kMaxMul + 1);
             inserter.Insert(new_kmer < new_rkmer ? new_kmer : new_rkmer,
                         static_cast<mul_t>(

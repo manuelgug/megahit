@@ -5,6 +5,7 @@
 #ifndef MEGAHIT_SPANNING_KMER_COLLECTOR_H
 #define MEGAHIT_SPANNING_KMER_COLLECTOR_H
 
+#include <algorithm>
 #include <array>
 #include <mutex>
 #include <vector>
@@ -84,16 +85,27 @@ class KmerCollector {
     return ret;
   }
 
-  void FlushToFile() {
+  /**
+   * @param scale converts occurrences of k-mers in reads to the multiplicities
+   * used in contigs, as a read has fewer k-mers when k is larger
+   */
+  void FlushToFile(double scale) {
     for (const auto &shard : shards_) {
       for (const auto &item : shard.map) {
-        WriteToFile(item.first, item.second);
+        const auto &support = item.second;
+        const double mul = std::min<double>(support.max_mul,
+                                            support.num_reads * scale + 0.5);
+        WriteToFile(item.first, std::max(static_cast<mul_t>(mul), mul_t{1}));
       }
     }
   }
 
  private:
-  using hash_map = phmap::flat_hash_map<KmerType, mul_t, KmerHash>;
+  struct Support {
+    mul_t max_mul;    // upper bound given by the contigs
+    mul_t num_reads;  // occurrences in reads
+  };
+  using hash_map = phmap::flat_hash_map<KmerType, Support, KmerHash>;
   struct Shard {
     SpinLock lock;
     hash_map map;
@@ -122,13 +134,11 @@ class KmerCollector {
     auto iter = shard.map.lazy_emplace_with_hash(
         value.kmer, hash,
         [&value](const typename hash_map::constructor &ctor) {
-          ctor(value.kmer, value.aux);
+          ctor(value.kmer, Support{value.aux, 0});
         });
-    // reads may disagree on the multiplicity, as the flanks they cover differ.
-    // Keep the maximum to be independent of the order of insertion
-    if (iter->second < value.aux) {
-      iter->second = value.aux;
-    }
+    auto &support = iter->second;
+    support.max_mul = std::min(support.max_mul, value.aux);
+    support.num_reads += support.num_reads < kMaxMul;
   }
 
   void WriteToFile(const KmerType &kmer, mul_t mul) {
