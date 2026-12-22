@@ -87,30 +87,32 @@ class BaseSequenceSortingEngine {
     OffsetFiller(BaseSequenceSortingEngine *engine, unsigned start_bucket,
                  unsigned end_bucket, const ThreadMeta &sp)
         : engine_(engine) {
-      std::fill(prev_full_offsets_.begin() + start_bucket,
-                prev_full_offsets_.begin() + end_bucket, sp.offset_base);
-      std::copy(sp.bucket_begin.begin() + start_bucket,
-                sp.bucket_begin.begin() + end_bucket,
-                bucket_index_.begin() + start_bucket);
+      state_.resize(kNumBuckets, State{0, -1});
+      for (unsigned b = start_bucket; b < end_bucket; ++b) {
+        state_[engine->bucket_real_id[b]] =
+            State{sp.offset_base, sp.bucket_begin[b]};
+      }
     }
 
     void WriteNextOffset(unsigned bucket, int64_t full_offset) {
       assert(IsHandling(bucket));
-      bucket = engine_->bucket_rank_[bucket];
-      int64_t diff = full_offset - prev_full_offsets_[bucket];
-      int64_t index = bucket_index_[bucket]++;
-      engine_->WriteOffset(index, diff, full_offset);
-      prev_full_offsets_[bucket] = full_offset;
+      State &s = state_[bucket];
+      int64_t diff = full_offset - s.prev;
+      engine_->WriteOffset(s.index++, diff, full_offset);
+      s.prev = full_offset;
     }
 
     bool IsHandling(unsigned bucket) const {
-      return engine_->cur_lv1_buckets_[bucket];
+      return state_[bucket].index >= 0;
     }
 
    private:
+    struct State {
+      int64_t prev;
+      int64_t index;  // -1 if the bucket is not handled in this pass
+    };
     BaseSequenceSortingEngine *engine_;
-    std::array<int64_t, kNumBuckets> prev_full_offsets_;
-    std::array<int64_t, kNumBuckets> bucket_index_;
+    std::vector<State> state_;
   };
 
   /**

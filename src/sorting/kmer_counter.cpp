@@ -112,97 +112,77 @@ KmerCounter::MemoryStat KmerCounter::Initialize() {
   };
 }
 
+namespace {
+
+/**
+ * Visit all (k+1)-mers of a read, tracking only the leading min(k+1, 32) bases
+ * of the (k+1)-mer and of its reverse complement. That decides the canonical
+ * strand in all cases but exact ties, which fall back to a full comparison.
+ * Calls func(offset_in_read, strand, 16-bit bucket)
+ */
+template <class Func>
+inline void ForEachCanonicalEdge(const SeqPackage::SeqView &seq_view,
+                                 unsigned edge_len, Func func) {
+  const unsigned read_length = seq_view.length();
+  if (read_length < edge_len) return;
+  auto addr = seq_view.raw_address();
+  const uint32_t *p = addr.first;
+  const unsigned shift = addr.second;
+  auto base = [p, shift](unsigned i) -> uint64_t {
+    i += shift;
+    return (p[i / 16] >> (30 - i % 16 * 2)) & 3;
+  };
+  const unsigned plen = std::min(edge_len, 32u);
+  const uint64_t mask =
+      plen == 32 ? ~uint64_t(0) : (uint64_t(1) << 2 * plen) - 1;
+  const unsigned top = 2 * (plen - 1);
+  const unsigned bucket_shift = 2 * plen - 16;
+  uint64_t fwd = 0, rev = 0;
+  for (unsigned i = 0; i < plen; ++i) {
+    fwd = (fwd << 2) | base(i);
+  }
+  for (unsigned i = edge_len - plen; i < edge_len; ++i) {
+    rev = (rev >> 2) | ((3 - base(i)) << top);
+  }
+  for (unsigned pos = 0;; ++pos) {
+    bool use_rev = rev < fwd;
+    if (rev == fwd && plen < edge_len) {
+      GenericKmer edge(p, shift + pos, edge_len), rev_edge(edge);
+      rev_edge.ReverseComplement(edge_len);
+      use_rev = rev_edge.cmp(edge, edge_len) < 0;
+    }
+    func(pos, use_rev ? 1 : 0, unsigned((use_rev ? rev : fwd) >> bucket_shift));
+    if (pos + edge_len >= read_length) break;
+    fwd = ((fwd << 2) | base(pos + plen)) & mask;
+    rev = (rev >> 2) | ((3 - base(pos + edge_len)) << top);
+  }
+}
+
+}  // namespace
+
 void KmerCounter::Lv0CalcBucketSize(int64_t seq_from, int64_t seq_to,
                                     std::array<int64_t, kNumBuckets> *out) {
   std::array<int64_t, kNumBuckets> &bucket_sizes = *out;
   std::fill(bucket_sizes.begin(), bucket_sizes.end(), 0);
-  GenericKmer edge, rev_edge;  // (k+1)-mer and its rc
-
   for (int64_t read_id = seq_from; read_id < seq_to; ++read_id) {
-    auto seq_view = seq_pkg_.GetSeqView(read_id);
-    auto read_length = seq_view.length();
-
-    if (read_length < opt_.k + 1) {
-      continue;
-    }
-
-    auto start_ptr_and_offset = seq_view.raw_address();
-    edge.InitFromPtr(start_ptr_and_offset.first, start_ptr_and_offset.second,
-                     opt_.k + 1);
-    rev_edge = edge;
-    rev_edge.ReverseComplement(opt_.k + 1);
-
-    unsigned last_char_offset = opt_.k;
-
-    while (true) {
-      if (rev_edge.cmp(edge, opt_.k + 1) < 0) {
-        bucket_sizes[rev_edge.data()[0] >>
-                     (kCharsPerEdgeWord - kBucketPrefixLength) *
-                         kBitsPerEdgeChar]++;
-      } else {
-        bucket_sizes[edge.data()[0] >>
-                     (kCharsPerEdgeWord - kBucketPrefixLength) *
-                         kBitsPerEdgeChar]++;
-      }
-
-      if (++last_char_offset >= read_length) {
-        break;
-      } else {
-        int c = seq_view.base_at(last_char_offset);
-        edge.ShiftAppend(c, opt_.k + 1);
-        rev_edge.ShiftPreappend(3 - c, opt_.k + 1);
-      }
-    }
+    ForEachCanonicalEdge(
+        seq_pkg_.GetSeqView(read_id), opt_.k + 1,
+        [&](unsigned, int, unsigned bucket) { bucket_sizes[bucket]++; });
   }
 }
 
 void KmerCounter::Lv1FillOffsets(OffsetFiller &filler, int64_t seq_from,
                                  int64_t seq_to) {
-  GenericKmer edge, rev_edge;  // (k+1)-mer and its rc
-  unsigned key;
   for (int64_t read_id = seq_from; read_id < seq_to; ++read_id) {
     auto seq_view = seq_pkg_.GetSeqView(read_id);
-    auto read_length = seq_view.length();
-
-    if (read_length < opt_.k + 1) {
-      continue;
-    }
-
-    auto ptr_and_offset = seq_view.raw_address();
-    edge.InitFromPtr(ptr_and_offset.first, ptr_and_offset.second, opt_.k + 1);
-    rev_edge = edge;
-    rev_edge.ReverseComplement(opt_.k + 1);
-
-    // shift the key char by char
-    unsigned last_char_offset = opt_.k;
-
-    while (true) {
-      if (rev_edge.cmp(edge, opt_.k + 1) < 0) {
-        key = rev_edge.data()[0] >>
-              (kCharsPerEdgeWord - kBucketPrefixLength) * kBitsPerEdgeChar;
-        if (filler.IsHandling(key)) {
-          filler.WriteNextOffset(
-              key,
-              EncodeOffset(read_id, last_char_offset - opt_.k, 1, seq_pkg_));
-        }
-      } else {
-        key = edge.data()[0] >>
-              (kCharsPerEdgeWord - kBucketPrefixLength) * kBitsPerEdgeChar;
-        if (filler.IsHandling(key)) {
-          filler.WriteNextOffset(
-              key,
-              EncodeOffset(read_id, last_char_offset - opt_.k, 0, seq_pkg_));
-        }
-      }
-
-      if (++last_char_offset >= read_length) {
-        break;
-      } else {
-        int c = seq_view.base_at(last_char_offset);
-        edge.ShiftAppend(c, opt_.k + 1);
-        rev_edge.ShiftPreappend(3 - c, opt_.k + 1);
-      }
-    }
+    const int64_t start = seq_view.full_offset_in_pkg();
+    ForEachCanonicalEdge(seq_view, opt_.k + 1,
+                         [&](unsigned pos, int strand, unsigned bucket) {
+                           if (filler.IsHandling(bucket)) {
+                             filler.WriteNextOffset(
+                                 bucket, ((start + pos) << 1) | strand);
+                           }
+                         });
   }
 }
 
