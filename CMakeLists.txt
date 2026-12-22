@@ -13,6 +13,12 @@ option(STATIC_BUILD "Build static executation" OFF)
 option(SANITIZER "Enable sanitizers" OFF)
 option(TSAN "Enable thread sanitizers" OFF)
 
+# An unset build type means no optimization at all, which is many times slower
+if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES
+        AND NOT COVERAGE AND NOT SANITIZER AND NOT TSAN)
+    set(CMAKE_BUILD_TYPE Release CACHE STRING "Build type" FORCE)
+endif ()
+
 include_directories(src)
 FILE(GLOB_RECURSE ASMBL_SOURCE "src/assembly/*.cpp")
 FILE(GLOB_RECURSE LCASM_SOURCE "src/localasm/*.cpp")
