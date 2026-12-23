@@ -1,0 +1,37 @@
+{
+ "set": "ctl_none_s4",
+ "arm": "fix",
+ "commit": "510d399",
+ "key": "30d1404bab8c",
+ "contigs_digest": "1046cb84e8f40e17eaad9410d92ce1ae",
+ "metrics": {
+  "N50": 155832,
+  "NGA50": 155832,
+  "auNGA": 228306.1,
+  "largest alignment": 481653,
+  "contigs": 72,
+  "genome %": 99.555,
+  "duplication ratio": 1.001,
+  "misassemblies": 0,
+  "local misassemblies": 0,
+  "chimeric contigs": 0,
+  "% bp in chimeric": 0,
+  "indels>=10bp": 4,
+  "deleted bp": 347,
+  "mismatches/100k": 0.89,
+  "indels/100k": 0.07,
+  "kmer recall": 0.999426,
+  "false kmers": 1229,
+  "strain switches": 0,
+  "single recall": 0.999426,
+  "major recall": null,
+  "minor recall": null
+ },
+ "chimera_kinds": {
+  "species": 0,
+  "strain": 0,
+  "replicon": 0,
+  "relocation": 0,
+  "inversion": 0
+ }
+}

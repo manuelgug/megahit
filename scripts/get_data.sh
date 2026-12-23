@@ -12,7 +12,7 @@ if [ ! -d refs/zymo ]; then get https://s3.amazonaws.com/zymo-files/BioPool/Zymo
 # real reads: the first pairs of two sequencing runs. Only the beginning of each file is fetched, in pieces of 16 MB that are kept if
 # the download is interrupted. The server refuses many connections and its https is very slow; check_data.py verifies the content.
 piece(){ # url, first byte, file
-  [ -s "$3" ] || { curl -fsS --retry 8 --retry-all-errors --retry-delay 3 --speed-limit 20000 --speed-time 30 -r $2-$(($2 + 15999999)) -o "$3.part" "$1" 2>"$3.err" && mv "$3.part" "$3" && rm "$3.err" || { cat "$3.err"; return 1; }; }; }
+  [ -s "$3" ] || { curl -fsS --retry 2 --retry-all-errors --retry-delay 5 --speed-limit 20000 --speed-time 20 -r $2-$(($2 + 15999999)) -o "$3.part" "$1" 2>"$3.err" && mv "$3.part" "$3" && rm "$3.err" || return 1; }; }
 export -f piece
 first(){ # path at ENA, MB to fetch, pairs, name with mate
   mkdir -p reads/dl; local i; for i in $(seq 0 $((($2 + 15) / 16 - 1))); do echo "http://ftp.sra.ebi.ac.uk/vol1/fastq/$1 $((i * 16000000)) reads/dl/$4.$(printf %03d $i)"; done; }
@@ -22,7 +22,12 @@ ERR293/005/ERR2935805/ERR2935805_1.fastq.gz 300 4000000 zymo_log_1
 ERR293/005/ERR2935805/ERR2935805_2.fastq.gz 315 4000000 zymo_log_2"
 need=$(echo "$R" | while read u mb n f; do [ -s reads/$f.fq.gz ] || echo "$u $mb $n $f"; done)
 if [ -n "$need" ]; then
-  echo "$need" | while read a; do first $a; done | xargs -P 3 -L 1 bash -c 'piece "$@"' _ || { echo "download incomplete: run this again to continue"; exit 1; }
+  list=$(echo "$need" | while read a; do first $a; done)
+  for round in 1 2 3 4 5 6 7 8; do   # the server stalls after a while: wait and ask again for what is missing
+    left=$(echo "$list" | while read u b f; do [ -s $f ] || echo "$u $b $f"; done); [ -n "$left" ] || break
+    echo "download round $round: $(echo "$left" | wc -l) of $(echo "$list" | wc -l) pieces missing"; [ $round = 1 ] || sleep 45
+    echo "$left" | xargs -P 2 -L 1 bash -c 'piece "$@"' _ || true; done
+  echo "$list" | while read u b f; do [ -s $f ] || exit 1; done || { echo "download incomplete: run this again to continue"; exit 1; }
   cut4(){ set +o pipefail; cat reads/dl/$4.[0-9][0-9][0-9] | gzip -dc 2>/dev/null | head -n $(($3 * 4)) | gzip -1 > reads/$4.part; [ $(gzip -dc reads/$4.part | wc -l) = $(($3 * 4)) ] && mv reads/$4.part reads/$4.fq.gz && rm reads/dl/$4.[0-9][0-9][0-9] || { echo "$4: not enough reads in the downloaded part"; return 1; }; }
   export -f cut4; echo "$need" | xargs -P 4 -L 1 bash -c 'cut4 "$@"' _
 fi

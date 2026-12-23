@@ -1,0 +1,37 @@
+{
+ "set": "nat_ecolimix",
+ "arm": "fix2",
+ "commit": "d7d2618",
+ "key": "0cfb0809dbfd",
+ "contigs_digest": "6e1987c1df65532386489f0c388311b6",
+ "metrics": {
+  "N50": 13295,
+  "NGA50": null,
+  "auNGA": 33784.7,
+  "largest alignment": 540953,
+  "contigs": 3771,
+  "genome %": 43.055,
+  "duplication ratio": 1.014,
+  "misassemblies": 4,
+  "local misassemblies": 1,
+  "chimeric contigs": 1,
+  "% bp in chimeric": 0,
+  "indels>=10bp": 13,
+  "deleted bp": 1409,
+  "mismatches/100k": 43.86,
+  "indels/100k": 0.66,
+  "kmer recall": 0.874747,
+  "false kmers": 84236,
+  "strain switches": 990,
+  "single recall": 0.999913,
+  "major recall": 0.961574,
+  "minor recall": 0.583785
+ },
+ "chimera_kinds": {
+  "species": 0,
+  "strain": 0,
+  "replicon": 0,
+  "relocation": 1,
+  "inversion": 0
+ }
+}

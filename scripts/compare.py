@@ -9,6 +9,7 @@ O, N = load(a.base), load(a.new); order = [r['set'] for r in csv.DictReader(open
 S = [s for s in order if s in O and s in N and (not a.sets or s in a.sets.split(','))]
 if a.sets and len(S) != len(a.sets.split(',')): sys.exit(f'scores missing for: {" ".join(sorted(set(a.sets.split(",")) - set(S)))}')
 if not S: sys.exit('no common sets')
+gap = [s for s in (a.sets.split(',') if a.sets else order) if s not in S]
 bad = [s for s in S if O[s]['key'] != N[s]['key']]
 if bad: sys.exit(f'scored in different ways, score again: {" ".join(bad)}')
 UP = {'N50', 'NGA50', 'auNGA', 'largest alignment', 'genome %', 'kmer recall', 'single recall', 'major recall', 'minor recall'}
@@ -18,7 +19,7 @@ def mean(l): l = [x for x in l if x is not None]; return sum(l) / len(l) if l el
 same = [s for s in S if O[s]['contigs_digest'] == N[s]['contigs_digest']]
 G = {}
 for s in S: G.setdefault(re.sub(r'_s\d$', '', s), []).append(s)
-o = [f'# {a.new} ({N[S[0]]["commit"]}) against {a.base} ({O[S[0]]["commit"]})', '', f'{len(S)} communities; same contigs in {len(same)}.', '']
+o = [f'# {a.new} ({N[S[0]]["commit"]}) against {a.base} ({O[S[0]]["commit"]})', '', f'{len(S)} communities; same contigs in {len(same)}.' + (f' **Not compared, no score in one of the versions: {", ".join(gap)}.**' if gap else ''), '']
 A = lambda D, m: sum(v(D, s, m) or 0 for s in S)
 o += ['## Read this first', '', f'- Chimeric contigs: {A(O, "chimeric contigs")} -> {A(N, "chimeric contigs")}. Misassemblies: {A(O, "misassemblies")} -> {A(N, "misassemblies")}. Indels of 10 bp or more: {A(O, "indels>=10bp")} -> {A(N, "indels>=10bp")}.']
 w = [s for s in S if v(N, s, 'N50') > v(O, s, 'N50') and v(N, s, '% bp in chimeric') > v(O, s, '% bp in chimeric')]

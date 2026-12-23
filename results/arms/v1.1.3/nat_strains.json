@@ -1,0 +1,37 @@
+{
+ "set": "nat_strains",
+ "arm": "v1.1.3",
+ "commit": "bioconda",
+ "key": "f0db5ea7d93f",
+ "contigs_digest": "c1d5b502f9bfcebb20a770064c9ae97a",
+ "metrics": {
+  "N50": 44622,
+  "NGA50": 17592,
+  "auNGA": 57488.2,
+  "largest alignment": 540953,
+  "contigs": 2855,
+  "genome %": 68.073,
+  "duplication ratio": 1.008,
+  "misassemblies": 19,
+  "local misassemblies": 3,
+  "chimeric contigs": 20,
+  "% bp in chimeric": 3.2,
+  "indels>=10bp": 99,
+  "deleted bp": 12086,
+  "mismatches/100k": 85.04,
+  "indels/100k": 2.65,
+  "kmer recall": 0.947815,
+  "false kmers": 56740,
+  "strain switches": 10107,
+  "single recall": 0.999116,
+  "major recall": 0.915765,
+  "minor recall": 0.631587
+ },
+ "chimera_kinds": {
+  "species": 1,
+  "strain": 9,
+  "replicon": 0,
+  "relocation": 9,
+  "inversion": 1
+ }
+}

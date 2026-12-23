@@ -43,7 +43,7 @@ if [ -n "$todo" ]; then
   echo "$(printf '%s' "$todo" | wc -l) assemblies to make or score, $J at a time"
   mkdir -p logs; L=logs/eval_$NAME.log; one(){ scripts/run_asm.sh $1 $2 && nice -n 10 env/bin/python3 scripts/score.py $1 $2 && echo "scored $1 $2" || { echo "FAILED $1 $2"; exit 1; }; }; export -f one
   # one community after the other, largest first
-  printf '%s' "$todo" | awk 'NR==FNR{o[$1]=NR; next}{print o[$1]"\t"$0}' setup/sets.tsv - | sort -n | cut -f2 | xargs -P $J -L 1 bash -c 'one "$@"' _ 2>&1 | tee $L | grep -E '^(scored|FAIL)'
+  printf '%s' "$todo" | awk 'NR==FNR{o[$1]=NR; next}{print o[$1]"\t"$0}' setup/sets.tsv - | sort -n | cut -f2 | xargs -P $J -L 1 bash -c 'one "$@"' _ 2>&1 | tee $L | grep --line-buffered -E '^(scored|FAIL)'
   grep -q ^FAIL $L && die "some runs failed: see $L"
 fi
 $PY scripts/compare.py $BASE $NAME --sets "$(echo $sets | tr ' ' ,)" $SAME; rc=$?

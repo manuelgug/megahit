@@ -1,0 +1,37 @@
+{
+ "set": "zymo_log",
+ "arm": "v1.1.3",
+ "commit": "bioconda",
+ "key": "a609827919be",
+ "contigs_digest": "59bc8cd622b3c6d2a2d80031b549ca72",
+ "metrics": {
+  "N50": 54625,
+  "NGA50": null,
+  "auNGA": 21407.2,
+  "largest alignment": 632338,
+  "contigs": 729,
+  "genome %": 13.616,
+  "duplication ratio": 1.003,
+  "misassemblies": 24,
+  "local misassemblies": 3,
+  "chimeric contigs": 5,
+  "% bp in chimeric": 2.1,
+  "indels>=10bp": 15,
+  "deleted bp": 2810,
+  "mismatches/100k": 9.84,
+  "indels/100k": 1.4,
+  "kmer recall": 0.149829,
+  "false kmers": 39119,
+  "strain switches": 0,
+  "single recall": 0.149491,
+  "major recall": null,
+  "minor recall": null
+ },
+ "chimera_kinds": {
+  "species": 0,
+  "strain": 0,
+  "replicon": 0,
+  "relocation": 1,
+  "inversion": 4
+ }
+}

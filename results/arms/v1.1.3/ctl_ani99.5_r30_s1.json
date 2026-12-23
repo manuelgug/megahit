@@ -1,0 +1,37 @@
+{
+ "set": "ctl_ani99.5_r30_s1",
+ "arm": "v1.1.3",
+ "commit": "bioconda",
+ "key": "3b51fc27981a",
+ "contigs_digest": "7f1795df867cc1b5f620de3c80ef8be3",
+ "metrics": {
+  "N50": 46084,
+  "NGA50": 18650,
+  "auNGA": 112743.4,
+  "largest alignment": 567412,
+  "contigs": 358,
+  "genome %": 66.552,
+  "duplication ratio": 1.006,
+  "misassemblies": 0,
+  "local misassemblies": 0,
+  "chimeric contigs": 0,
+  "% bp in chimeric": 0,
+  "indels>=10bp": 4,
+  "deleted bp": 915,
+  "mismatches/100k": 38.78,
+  "indels/100k": 0.07,
+  "kmer recall": 0.9472,
+  "false kmers": 3240,
+  "strain switches": 1709,
+  "single recall": 0.999208,
+  "major recall": 0.915631,
+  "minor recall": 0.30981
+ },
+ "chimera_kinds": {
+  "species": 0,
+  "strain": 0,
+  "replicon": 0,
+  "relocation": 0,
+  "inversion": 0
+ }
+}

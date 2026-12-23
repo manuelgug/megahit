@@ -1,0 +1,37 @@
+{
+ "set": "zymo_log",
+ "arm": "fix2",
+ "commit": "d7d2618",
+ "key": "a609827919be",
+ "contigs_digest": "a379b3bd055ef330146a715902b4b794",
+ "metrics": {
+  "N50": 61364,
+  "NGA50": null,
+  "auNGA": 22274.6,
+  "largest alignment": 632338,
+  "contigs": 689,
+  "genome %": 13.64,
+  "duplication ratio": 1.001,
+  "misassemblies": 20,
+  "local misassemblies": 3,
+  "chimeric contigs": 5,
+  "% bp in chimeric": 1.5,
+  "indels>=10bp": 14,
+  "deleted bp": 2278,
+  "mismatches/100k": 9.13,
+  "indels/100k": 1.57,
+  "kmer recall": 0.149955,
+  "false kmers": 37506,
+  "strain switches": 0,
+  "single recall": 0.149618,
+  "major recall": null,
+  "minor recall": null
+ },
+ "chimera_kinds": {
+  "species": 0,
+  "strain": 0,
+  "replicon": 1,
+  "relocation": 1,
+  "inversion": 3
+ }
+}

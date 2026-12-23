@@ -47,7 +47,8 @@ def nx(l, total, x=.5):
 
 def one(spec):
     name, ref, arm = spec.split(':')
-    asm = f'{E}/asm/{name}/{arm}/final.contigs.fa'
+    work = os.environ.get('WORK') or f'{E}/asm/{name}/{arm}'   # score.py gives a folder with the contigs in their standard form
+    asm = f'{work}/final.contigs.fa'
     info = [l.rstrip('\n').split('\t') for l in open(f'{E}/refs/{ref}.tsv')][1:]
     G = collections.defaultdict(list)
     R = fasta(f'{E}/refs/{ref}.fa')
@@ -77,8 +78,8 @@ def one(spec):
             s = int((np.diff(x) != 0).sum()) if len(x) else 0
             sw += s; mixed += s > 0
     # alignment
-    sam = f'{E}/asm/{name}/{arm}/contigs.paf'
-    q = f'{E}/asm/{name}/{arm}/ge500.fa'
+    sam = f'{work}/contigs.paf'
+    q = f'{work}/ge500.fa'
     with open(q, 'w') as f:
         for k, v in C5.items(): f.write(f'>{k}\n{v}\n')
     subprocess.run(f'minimap2 -cx asm5 -t 2 --secondary=no {E}/refs/{ref}.fa {q} > {sam} 2>/dev/null', shell=True, check=True)

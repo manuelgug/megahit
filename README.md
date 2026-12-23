@@ -27,8 +27,12 @@ The report goes to `results/reports/<new>_vs_<base>.md`, the scores to `results/
 - Reads and references are checked against `setup/data.tsv` before use. Simulations have fixed seeds; the real reads are the first pairs of two public runs.
 - Scoring tools are pinned (`setup/env_quast.explicit.txt`). Every score stores a key of the scoring code, the assembly command, the tools and the data; scores with another key are made again, and different keys are never compared.
 - Baseline scores are in git, so a new revision can be compared without assembling the baseline again.
-- Assemblies use 4 threads and fixed options (`scripts/run_asm.sh`). Contigs do not depend on load or on the number of threads, except for where circular contigs start; `contigs_digest` ignores that.
-- `scripts/check_legacy.py` confirms that these scores agree with the tables of the first evaluation.
+- Assemblies use 4 threads and fixed options (`scripts/run_asm.sh`). Contigs do not depend on load or on the number of threads, but their
+  order, strand and the start of circular contigs do. Where a circle is cut can add or remove a "misassembly" or "chimera", so `score.py`
+  puts contigs in a standard form first: equal contigs always give equal scores.
+- The scorer was checked against the tables of the first evaluation before that last step was added: 2,120 values, one different
+  (`scripts/check_legacy.py` explains it). With the standard form, some counts differ by one from those tables and some
+  percentages in the last decimals, because of circular contigs. No conclusion changes.
 
 Not covered: the compiler is the one of the computer (contigs were the same on two computers), and speed only compares versions run on the same computer.
 
