@@ -3,6 +3,7 @@
 !/.gitignore
 !/README.md
 !/FINDINGS.md
+!/REAL_DATA.md
 !/scripts/
 !/setup/
 /setup/claude_memory/
