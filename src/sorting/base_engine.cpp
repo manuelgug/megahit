@@ -214,9 +214,8 @@ void BaseSequenceSortingEngine::Lv0PrepareThreadPartition() {
   thread_meta_.resize(n_threads_);
   for (unsigned t = 0; t < n_threads_; ++t) {
     ThreadMeta &meta = thread_meta_[t];
-    // distribute reads to partitions
-    // split by bases rather than by number of sequences: contigs and edges
-    // have very different lengths
+    // distribute reads to partitions with similar number of bases, as the
+    // length of edges and contigs may be very different
     meta.seq_from = t == 0 ? 0 : thread_meta_[t - 1].seq_to;
     if (t == n_threads_ - 1 || meta_.num_sequences == 0) {
       meta.seq_to = meta_.num_sequences;
@@ -240,7 +239,6 @@ void BaseSequenceSortingEngine::Lv0PrepareThreadPartition() {
 
   for (unsigned i = 0; i < kNumBuckets; ++i) {
     bucket_real_id[i] = i;
-    bucket_rank_[i] = i;
   }
 }
 
@@ -256,7 +254,6 @@ void BaseSequenceSortingEngine::Lv0ReorderBuckets() {
   for (unsigned i = 0; i < kNumBuckets; ++i) {
     bucket_sizes_[i] = size_and_id[i].first;
     bucket_real_id[i] = size_and_id[i].second;
-    bucket_rank_[size_and_id[i].second] = i;
   }
 
   for (unsigned tid = 0; tid < n_threads_; ++tid) {
@@ -273,9 +270,6 @@ unsigned BaseSequenceSortingEngine::Lv1FindEndBuckets(unsigned start_bucket) {
   int64_t num_lv2 = 0;
   lv1_num_items_ = 0;
 
-  cur_lv1_buckets_.resize(kNumBuckets);
-  std::fill(cur_lv1_buckets_.begin(), cur_lv1_buckets_.end(), false);
-
   while (end_bucket < kNumBuckets) {
     if (used_threads < n_threads_) {
       num_lv2 += bucket_sizes_[end_bucket];
@@ -289,7 +283,6 @@ unsigned BaseSequenceSortingEngine::Lv1FindEndBuckets(unsigned start_bucket) {
     }
 
     lv1_num_items_ += bucket_sizes_[end_bucket];
-    cur_lv1_buckets_[bucket_real_id[end_bucket]] = true;
     ++end_bucket;
   }
 
