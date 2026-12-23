@@ -1,3 +1,38 @@
+# Findings: third round, on the current upstream (2026-12-23)
+
+Upstream merged #403 and #404 on 2026-12-23. Everything was redone on that version (1eda859, `master2` here), one topic per branch:
+
+| branch | version here | contigs |
+|---|---|---|
+| `perf/speedups` (7 commits) | `perf2` | same as before in all 30 communities |
+| `fix/iterate-multiplicity` (1 commit) | `fix3` | same as `fix2` in all 30, so the quality results below apply |
+| `eval/speedups-and-fix`: both | `both` | same as `fix2` in the 3 quick communities |
+| `perf/gzip-reader`, `fix/kmin-1pass-mercy` | `gzip`, `kmin1` | same as `master2` in the 3 quick communities (default mode) |
+
+`nat_ecolimix` is the one exception for `perf2` and `master2` against `perf`: it differs with 4 threads, where every version has two possible results, and is identical with 1 thread.
+
+## Speed on an idle computer (i7-10700K), against the current upstream
+Median wall time (CPU time in brackets), one run at a time, order rotated. `results/speed_idle.tsv`.
+
+| | speedups | fix alone | both |
+|---|---|---|---|
+| `real3`, 8 threads | **-15 to -16%** (-10%) | +25% (+23%) | +1% (+9%) |
+| `ctl_ani99_r30_s1` (many strains), 8 threads | **-14%** (-10%) | +42 to +46% (+40 to +45%) | +22% (+32%) |
+| `zymo_even`, 16 threads | **-14%** (-9%) | +33% (+32%) | not measured |
+
+Five repeats for the first two rows (three for "both"), three for the last. Peak memory of the whole run is the same for all; `assemble` needs 4-6 MB more with the speedups.
+
+**The fix is slow, and the second round hid it.** Its table compared fix *with* speedups against the original, so the fix looked almost free. Causes:
+- Real work: it keeps variants that the current version drops. In the strain set, the step from k=119 to 141 has 65k new edges instead of 1k, and 82k reads go into local assembly instead of 7k.
+- Uneven threads in `seq2sdbg`: sequences were divided by number, and the fix adds many short edges next to long contigs. The speedup that divides them by bases takes `seq2sdbg` on `real3` from 14.5 to 7.7 s (from 9.2 to 5.7 s without the fix). So the fix should go on top of the speedups.
+
+Gain of each speedup commit: `results/reports/stages_1eda85914_89aabcb33.md` (tag `eval/speedups-1`). Two commits were dropped after it: the compact `OffsetFiller` (`count` -9%, but `seq2sdbg` +7%) and the prefetch in `iterate` (0%).
+
+## Checks
+The project test suite passes on every branch. With AddressSanitizer and UBSan (Ubuntu 24.04, g++ 13) it passes without reports on `perf/speedups`, `fix/iterate-multiplicity` and `fix/kmin-1pass-mercy`.
+
+---
+
 # Findings: the improved multiplicity fix (2026-12-22, second round)
 
 Branch `fix/iterate-multiplicity-and-1pass-mercy`, commit d7d2618 (`fix2` here). The first fix is `fix`, the current behaviour is `perf`.
@@ -37,6 +72,7 @@ Share of error edges kept: `results/edge_fate_improved.tsv`. The new rule cuts t
 | strain-rich (`ctl_ani99_r30_s1`) | -19% | +22% | +10% |
 
 Peak memory is the same. The extra time is mostly in `local` and `assemble`, which get more contigs to work on.
+**Misleading:** both fixes include the speedups here. The cost of the fix itself is in the third round.
 
 ## Tried and rejected
 - Read count alone: N50 76 kb on `real3`, worse than the combination.
@@ -90,7 +126,7 @@ Small and safe. Contigs that differ from the default mode (default-only, before 
 - Simulated reads have uniform errors and depth, and simulated strains have only SNPs. The conditions of a replicate share genomes, so 24 simulated communities are not 24 independent tests.
 - Real data: two mocks, subsampled. No real environmental or gut sample, no binning, no gene-level test.
 - v1.1.3 differs from the current code in other ways too, so it shows the direction, not an exact target.
-- The speed of the fixed version was not measured: the machine was busy.
+- The speed of the fixed version was not measured in this round; see the third round.
 
 ## Figures
 fig1 mechanism, fig2 who fragments, fig3 accuracy, fig4 strain recovery, fig5 real mocks.

@@ -41,11 +41,20 @@ if [ -n "$todo" ]; then
     [ -z "$need" ] || { c=$(arm_commit $a); [ $a = $NAME ] && c=$sha; build $a $c || die "build of $a failed"; }; done
   if [ -z "$J" ]; then m=$(awk '/MemAvailable/{print int($2/1048576/9)}' /proc/meminfo); J=$(( $(nproc) / 4 )); [ $m -lt $J ] && J=$m; [ $J -lt 1 ] && J=1; fi
   echo "$(printf '%s' "$todo" | wc -l) assemblies to make or score, $J at a time"
-  mkdir -p logs; L=logs/eval_$NAME.log; one(){ scripts/run_asm.sh $1 $2 && nice -n 10 env/bin/python3 scripts/score.py $1 $2 && echo "scored $1 $2" || { echo "FAILED $1 $2"; exit 1; }; }; export -f one
+  mkdir -p logs repro; L=logs/eval_$NAME.log; one(){ scripts/run_asm.sh $1 $2 && nice -n 10 env/bin/python3 scripts/score.py $1 $2 && echo "scored $1 $2" || { echo "FAILED $1 $2"; exit 1; }; }; export -f one
   # one community after the other, largest first
   printf '%s' "$todo" | awk 'NR==FNR{o[$1]=NR; next}{print o[$1]"\t"$0}' setup/sets.tsv - | sort -n | cut -f2 | xargs -P $J -L 1 bash -c 'one "$@"' _ 2>&1 | tee $L | grep --line-buffered -E '^(scored|FAIL)'
   grep -q ^FAIL $L && die "some runs failed: see $L"
 fi
-$PY scripts/compare.py $BASE $NAME --sets "$(echo $sets | tr ' ' ,)" $SAME; rc=$?
+mkdir -p logs repro; $PY scripts/compare.py $BASE $NAME --sets "$(echo $sets | tr ' ' ,)" $SAME | tee logs/compare_$NAME.txt; rc=${PIPESTATUS[0]}
+d=$(sed -n 's/^EXPECT-SAME: FAILED, different contigs in //p' logs/compare_$NAME.txt)
+if [ -n "$d" ]; then   # with several threads some communities have more than one possible result, in every version. One thread has only one
+  echo "checking $d with 1 thread, where MEGAHIT always gives the same result (slow)"
+  build $BASE $(arm_commit $BASE) && build $NAME $sha || die "build failed"
+  $PY scripts/check_data.py $d || die "the data differ or are missing: run scripts/get_data.sh"
+  for s in $d; do for a in $BASE $NAME; do echo $s $a 1 confirm; done; done | xargs -P $(( $(nproc) / 2 )) -L 1 scripts/repro.sh; rc=0
+  for s in $d; do for a in $BASE $NAME; do [ -e repro/$s.$a.t1.confirm/done ] || die "1-thread run of $s $a failed"; done; cmp -s repro/$s.$BASE.t1.confirm/final.contigs.fa repro/$s.$NAME.t1.confirm/final.contigs.fa && echo "$s: same with 1 thread, the difference was thread timing" || { echo "$s: DIFFERENT with 1 thread too"; rc=1; }; done
+  [ $rc = 0 ] && echo "EXPECT-SAME: ok after checking with 1 thread" || echo "EXPECT-SAME: FAILED"
+fi
 if [ $BENCH = 1 ]; then build $BASE $(arm_commit $BASE) && build $NAME $sha && scripts/bench.sh $BASE $NAME || exit 1; fi
 exit $rc

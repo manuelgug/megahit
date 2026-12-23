@@ -7,3 +7,9 @@ mulmin	510d399*	fix, but keeps the minimum instead of the maximum of conflicting
 v1.1.3	bioconda	official release (2018-03), before the multiplicity regression of 2018-11-25
 fix2	d7d2618	fix + multiplicity from the rarest part and read support
 x_*	prototype	rules tried before fix2: mean (= fix), min, count, mincount
+fix3	712295e113	the rule of fix2, rewritten directly on the new master (upstream #403, #404); same contigs as fix2
+perf2	8c7d9e6912	the 7 speedups with a measured gain, on the new master
+master2	1eda85914e	original after upstream #403 and #404
+both	38fa690719	perf2 + fix3: the 7 speedups and the multiplicity fix together
+kmin1	fb9a56879c	master2 + the --kmin-1pass fix
+gzip	251110f761	master2 + igzip/pigz for .gz input

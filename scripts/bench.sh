@@ -9,7 +9,7 @@ while getopts "t:r:c:s:f" o; do case $o in t) T=$OPTARG;; r) N=$OPTARG;; c) PIN=
 [ $# -gt 0 ] && A=("$@") || A=(master perf fix fix2)
 L=$(cut -d' ' -f1 /proc/loadavg); if [ $F = 0 ] && awk "BEGIN{exit !($L > 1)}"; then echo "load average is $L: the computer is busy. Wait, or use -f"; exit 1; fi
 O=results/speed_idle.tsv; [ -s $O ] || printf 'set\tarm\trep\tstage\twall\tcpu\trss_kb\tthreads\tload_before\trun\n' > $O; mkdir -p speed_idle; ID=$(date +%Y%m%d_%H%M%S)
-{ echo "== $ID threads=$T pin='$PIN' repeats=$N"; lscpu | grep -E 'Model name|^CPU\(s\)|MHz'; free -g | sed -n 2p; cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 2>/dev/null; command -v igzip pigz; g++ --version | head -1; } >> results/speed_idle.machine.txt
+{ echo "== $ID threads=$T pin='$PIN' repeats=$N"; lscpu | grep -E 'Model name|^CPU\(s\)|MHz'; free -g | sed -n 2p; cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor 2>/dev/null; for x in igzip pigz; do command -v $x >/dev/null && echo $x; done; g++ --version | head -1; } >> results/speed_idle.machine.txt
 for n in $S; do cat reads/${n}_[12].fq.gz > /dev/null                 # reads into the page cache
  for r in $(seq 0 $N); do                                              # run 0 warms up and is not recorded
   B=("${A[@]}"); for i in $(seq $r); do B=("${B[@]:1}" "${B[0]}"); done  # another order each time

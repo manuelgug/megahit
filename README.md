@@ -1,7 +1,7 @@
 # MEGAHIT evaluation
 
 Tests any revision of MEGAHIT for assembly quality and speed on 30 communities with known genomes, and compares it with a baseline.
-Findings about the `fix/iterate-multiplicity-and-1pass-mercy` branch are in FINDINGS.md.
+The findings so far (speedups, multiplicity fix) are in FINDINGS.md, newest first.
 
 ## Evaluate a revision
 Once per computer:
@@ -16,7 +16,11 @@ Then for each revision (branch, tag or commit of `../megahit`, or of `$MEGAHIT_R
     scripts/eval.sh <revision>                           # all 30: the evidence
     scripts/eval.sh <revision> --against fix2            # another baseline than perf
     scripts/eval.sh <revision> --expect-same             # speedups and refactors: fails if any contig changes
-    scripts/bench.sh perf <arm>                          # speed, on an idle computer (or eval.sh --bench)
+    BASE=master2 scripts/bench.sh master2 <arm>          # speed of whole runs, on an idle computer (or eval.sh --bench)
+    scripts/stage_bench.py <base> <tip>                  # speed of every commit in between, stage by stage
+
+`master2` is upstream at 1eda859 (after #403 and #404) and gives the same contigs as `perf`, the default baseline.
+Measure a fix without the speedups, or its cost stays hidden.
 
 The report goes to `results/reports/<new>_vs_<base>.md`, the scores to `results/arms/<arm>/<community>.json`. Commit both, and `bin/ARMS.tsv`.
 
@@ -27,8 +31,10 @@ The report goes to `results/reports/<new>_vs_<base>.md`, the scores to `results/
 - Reads and references are checked against `setup/data.tsv` before use. Simulations have fixed seeds; the real reads are the first pairs of two public runs.
 - Scoring tools are pinned (`setup/env_quast.explicit.txt`). Every score stores a key of the scoring code, the assembly command, the tools and the data; scores with another key are made again, and different keys are never compared.
 - Baseline scores are in git, so a new revision can be compared without assembling the baseline again.
-- Assemblies use 4 threads and fixed options (`scripts/run_asm.sh`). Contigs do not depend on load or on the number of threads, but their
-  order, strand and the start of circular contigs do. Where a circle is cut can add or remove a "misassembly" or "chimera", so `score.py`
+- Assemblies use 4 threads and fixed options (`scripts/run_asm.sh`). With 1 thread MEGAHIT gave the same file every time.
+  With more, the order, strand and start of circular contigs vary, and in `nat_ecolimix` also a few short contigs: it has two possible results, 5 of 3,393 contigs
+  apart, and `master` and `perf` give both. So `--expect-same` checks any difference again with 1 thread before it fails.
+  Where a circle is cut can add or remove a "misassembly" or "chimera", so `score.py`
   puts contigs in a standard form first: equal contigs always give equal scores.
 - The scorer was checked against the tables of the first evaluation before that last step was added: 2,120 values, one different
   (`scripts/check_legacy.py` explains it). With the standard form, some counts differ by one from those tables and some
