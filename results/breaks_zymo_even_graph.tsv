@@ -1,0 +1,228 @@
+genome	pos	class	branches	branch_len	branch_mult	main_mult
+Bacillus_subtilis|0	575778	dead end				
+Listeria_monocytogenes|0	330237	other side branches				
+Listeria_monocytogenes|0	332674	dead end				
+Staphylococcus_aureus|0	1509337	dead end				
+Staphylococcus_aureus|0	1608066	dead end				
+Listeria_monocytogenes|0	426264	dead end				
+Listeria_monocytogenes|0	443192	dead end				
+Bacillus_subtilis|0	1794132	dead end				
+Bacillus_subtilis|0	1830104	dead end				
+Staphylococcus_aureus|0	2029984	in no genome (error or unlisted variant)	2	57064	68.2446	0
+Staphylococcus_aureus|0	1037544	dead end				
+Staphylococcus_aureus|0	1050105	dead end				
+Listeria_monocytogenes|0	1268619	dead end				
+Listeria_monocytogenes|0	180524	other side branches				
+Staphylococcus_aureus|0	28104	dead end				
+Staphylococcus_aureus|0	40874	other side branches				
+Staphylococcus_aureus|0	1973203	in no genome (error or unlisted variant)	2	270	19.0698	0
+Staphylococcus_aureus|0	2023061	dead end				
+Bacillus_subtilis|0	454497	dead end				
+Bacillus_subtilis|0	466563	other side branches				
+Bacillus_subtilis|0	1703501	in no genome (error or unlisted variant)	2	3937	20.2213	32.7894
+Listeria_monocytogenes|0	2690379	dead end				
+Listeria_monocytogenes|0	2697380	dead end				
+Staphylococcus_aureus|1	1719	in no genome (error or unlisted variant)	2	274	767.2308	0
+Listeria_monocytogenes|0	362161	dead end				
+Listeria_monocytogenes|0	362851	dead end				
+Bacillus_subtilis|0	242166	dead end				
+Listeria_monocytogenes|0	2380192	dead end				
+Listeria_monocytogenes|0	308963	in no genome (error or unlisted variant)	2	269	20.5652	0
+Bacillus_subtilis|0	484617	dead end				
+Listeria_monocytogenes|0	1344087	dead end				
+Bacillus_subtilis|0	244359	other side branches				
+Listeria_monocytogenes|0	1499376	dead end				
+Listeria_monocytogenes|0	1513124	in no genome (error or unlisted variant)	2	267	19.2903	0
+Bacillus_subtilis|0	3721839	dead end				
+Listeria_monocytogenes|0	2118824	dead end				
+Bacillus_subtilis|0	82441	other side branches				
+Bacillus_subtilis|0	707589	other side branches				
+Bacillus_subtilis|0	1380023	dead end				
+Bacillus_subtilis|0	1597837	dead end				
+Bacillus_subtilis|0	1633762	dead end				
+Listeria_monocytogenes|0	448679	dead end				
+Bacillus_subtilis|0	3760748	dead end				
+Bacillus_subtilis|0	3818129	dead end				
+Listeria_monocytogenes|0	1784623	dead end				
+Listeria_monocytogenes|0	1834331	in no genome (error or unlisted variant)	2	268	26.48	0
+Staphylococcus_aureus|0	1678664	dead end				
+Bacillus_subtilis|0	38291	other side branches				
+Bacillus_subtilis|0	4031141	dead end				
+Bacillus_subtilis|0	856048	dead end				
+Bacillus_subtilis|0	1257903	dead end				
+Bacillus_subtilis|0	1268692	dead end				
+Staphylococcus_aureus|0	2125176	dead end				
+Bacillus_subtilis|0	3694855	other side branches				
+Listeria_monocytogenes|0	833978	dead end				
+Listeria_monocytogenes|0	892716	other side branches				
+Staphylococcus_aureus|0	1956311	dead end				
+Bacillus_subtilis|0	1211415	dead end				
+Bacillus_subtilis|0	1253455	dead end				
+Staphylococcus_aureus|0	337042	other side branches				
+Staphylococcus_aureus|0	346465	other side branches				
+Staphylococcus_aureus|0	1220661	dead end				
+Bacillus_subtilis|0	2533757	dead end				
+Bacillus_subtilis|0	2578332	dead end				
+Staphylococcus_aureus|0	2288596	dead end				
+Listeria_monocytogenes|0	2279414	in no genome (error or unlisted variant)	2	272	49.0	0
+Bacillus_subtilis|0	1187367	dead end				
+Staphylococcus_aureus|0	1272790	dead end				
+Bacillus_subtilis|0	652505	dead end				
+Listeria_monocytogenes|0	629714	in no genome (error or unlisted variant)	2	267	38.1333	0
+Bacillus_subtilis|0	3267490	in no genome (error or unlisted variant)	2	272	13.8397	0
+Bacillus_subtilis|0	3289059	in no genome (error or unlisted variant)	2	272	11.2857	0
+Staphylococcus_aureus|0	1746253	dead end				
+Staphylococcus_aureus|0	1959272	in no genome (error or unlisted variant)	2	263	21.6393	0
+Listeria_monocytogenes|0	1087967	other side branches				
+Listeria_monocytogenes|0	1765998	dead end				
+Bacillus_subtilis|0	1647843	dead end				
+Bacillus_subtilis|0	2474448	dead end				
+Bacillus_subtilis|0	971469	dead end				
+Bacillus_subtilis|0	998462	dead end				
+Listeria_monocytogenes|0	1653502	other side branches				
+Listeria_monocytogenes|0	275032	dead end				
+Listeria_monocytogenes|0	305319	dead end				
+Bacillus_subtilis|0	4007145	other side branches				
+Listeria_monocytogenes|0	1548321	dead end				
+Listeria_monocytogenes|0	1561992	in no genome (error or unlisted variant)	2	273	30.0	0
+Listeria_monocytogenes|0	1874027	dead end				
+Listeria_monocytogenes|0	1913921	other side branches				
+Staphylococcus_aureus|0	2532445	in no genome (error or unlisted variant)	2	273	64.069	0
+Staphylococcus_aureus|0	2556632	dead end				
+Staphylococcus_aureus|0	1809098	dead end				
+Staphylococcus_aureus|0	1635486	in no genome (error or unlisted variant)	2	268	17.973	0
+Staphylococcus_aureus|0	1668680	dead end				
+Bacillus_subtilis|0	338324	other side branches				
+Bacillus_subtilis|0	353303	dead end				
+Bacillus_subtilis|0	596245	dead end				
+Bacillus_subtilis|0	600552	dead end				
+Bacillus_subtilis|0	311673	dead end				
+Listeria_monocytogenes|0	2775040	other side branches				
+Listeria_monocytogenes|0	2841318	other side branches				
+Staphylococcus_aureus|0	407638	in no genome (error or unlisted variant)	2	271	28.4167	0
+Staphylococcus_aureus|0	443448	dead end				
+Bacillus_subtilis|0	2029175	dead end				
+Staphylococcus_aureus|0	2455694	dead end				
+Bacillus_subtilis|0	251005	dead end				
+Bacillus_subtilis|0	603215	dead end				
+Bacillus_subtilis|0	1851852	dead end				
+Staphylococcus_aureus|0	1258358	dead end				
+Staphylococcus_aureus|0	1260029	dead end				
+Bacillus_subtilis|0	3107231	dead end				
+Bacillus_subtilis|0	3953613	other side branches				
+Listeria_monocytogenes|0	1029800	dead end				
+Bacillus_subtilis|0	1431048	dead end				
+Bacillus_subtilis|0	1526918	in no genome (error or unlisted variant)	2	279	36.2222	0
+Bacillus_subtilis|0	1165186	dead end				
+Bacillus_subtilis|0	1175428	dead end				
+Bacillus_subtilis|0	1380663	dead end				
+Listeria_monocytogenes|0	1426664	dead end				
+Staphylococcus_aureus|0	2208690	other side branches				
+Bacillus_subtilis|0	3470691	dead end				
+Bacillus_subtilis|0	3471694	dead end				
+Staphylococcus_aureus|0	692999	dead end				
+Bacillus_subtilis|0	4000793	dead end				
+Bacillus_subtilis|0	3375589	dead end				
+Bacillus_subtilis|0	3387152	dead end				
+Bacillus_subtilis|0	800134	dead end				
+Staphylococcus_aureus|0	847443	dead end				
+Staphylococcus_aureus|0	904134	dead end				
+Bacillus_subtilis|0	3495193	dead end				
+Bacillus_subtilis|0	3193167	other side branches				
+Bacillus_subtilis|0	3210015	dead end				
+Listeria_monocytogenes|0	973240	dead end				
+Bacillus_subtilis|0	1594177	dead end				
+Staphylococcus_aureus|0	2564041	other side branches				
+Listeria_monocytogenes|0	241499	other side branches				
+Bacillus_subtilis|0	2416540	in no genome (error or unlisted variant)	2	251	16.2	3.1429
+Bacillus_subtilis|0	3850344	other side branches				
+Bacillus_subtilis|0	3881393	dead end				
+Staphylococcus_aureus|0	2643721	other side branches				
+Bacillus_subtilis|0	1578562	in no genome (error or unlisted variant)	2	265	13.2419	0
+Listeria_monocytogenes|0	555341	in no genome (error or unlisted variant)	2	275	23.7692	0
+Staphylococcus_aureus|0	454476	dead end				
+Staphylococcus_aureus|0	467191	dead end				
+Bacillus_subtilis|0	175723	in no genome (error or unlisted variant)	2	267	44.2414	0
+Bacillus_subtilis|0	2119458	dead end				
+Staphylococcus_aureus|0	361685	dead end				
+Bacillus_subtilis|0	2071658	dead end				
+Bacillus_subtilis|0	3906929	in no genome (error or unlisted variant)	2	276	11.5238	0
+Staphylococcus_aureus|0	1127935	dead end				
+Bacillus_subtilis|0	1705951	dead end				
+Bacillus_subtilis|0	1002125	other side branches				
+Bacillus_subtilis|0	2279762	dead end				
+Listeria_monocytogenes|0	2268838	other side branches				
+Bacillus_subtilis|0	1068535	other side branches				
+Bacillus_subtilis|0	548724	dead end				
+Bacillus_subtilis|0	162445	dead end				
+Staphylococcus_aureus|0	1747987	in no genome (error or unlisted variant)	2	277	19.4	0
+Staphylococcus_aureus|0	2501360	other side branches				
+Staphylococcus_aureus|0	201216	dead end				
+Bacillus_subtilis|0	134337	dead end				
+Listeria_monocytogenes|0	351157	dead end				
+Bacillus_subtilis|0	2816693	dead end				
+Staphylococcus_aureus|0	599408	dead end				
+Listeria_monocytogenes|0	2857177	other side branches				
+Staphylococcus_aureus|0	701957	other side branches				
+Staphylococcus_aureus|0	2418615	in no genome (error or unlisted variant)	3	37417	32.111	0
+Bacillus_subtilis|0	645276	other side branches				
+Bacillus_subtilis|0	3345877	dead end				
+Bacillus_subtilis|0	2598761	dead end				
+Bacillus_subtilis|0	2714311	dead end				
+Listeria_monocytogenes|0	2589980	other side branches				
+Listeria_monocytogenes|0	2616554	other side branches				
+Staphylococcus_aureus|0	1477892	dead end				
+Listeria_monocytogenes|0	572919	in no genome (error or unlisted variant)	3	13986	110.4222	0
+Listeria_monocytogenes|0	204064	dead end				
+Listeria_monocytogenes|0	2738556	other side branches				
+Listeria_monocytogenes|0	2752306	in no genome (error or unlisted variant)	2	268	29.8333	0
+Bacillus_subtilis|0	509895	dead end				
+Staphylococcus_aureus|0	823018	other side branches				
+Listeria_monocytogenes|0	1363673	dead end				
+Staphylococcus_aureus|0	329049	dead end				
+Bacillus_subtilis|0	3145417	in no genome (error or unlisted variant)	2	272	19.5625	0
+Bacillus_subtilis|0	1101131	in no genome (error or unlisted variant)	2	272	25.1667	0
+Staphylococcus_aureus|0	2519185	dead end				
+Bacillus_subtilis|0	3368629	dead end				
+Listeria_monocytogenes|0	2884128	dead end				
+Listeria_monocytogenes|0	2915457	in no genome (error or unlisted variant)	2	266	30.8	0
+Bacillus_subtilis|0	383342	dead end				
+Bacillus_subtilis|0	1527726	dead end				
+Bacillus_subtilis|0	439282	dead end				
+Bacillus_subtilis|0	3178248	dead end				
+Bacillus_subtilis|0	2925040	dead end				
+Bacillus_subtilis|0	1301734	dead end				
+Bacillus_subtilis|0	2975342	other side branches				
+Bacillus_subtilis|0	2976288	other side branches				
+Bacillus_subtilis|0	3927891	dead end				
+Staphylococcus_aureus|0	2312613	other side branches				
+Staphylococcus_aureus|0	92904	in no genome (error or unlisted variant)	2	273	26.375	0
+Staphylococcus_aureus|0	122115	other side branches				
+Staphylococcus_aureus|0	70337	dead end				
+Bacillus_subtilis|0	3437798	dead end				
+Bacillus_subtilis|0	538864	dead end				
+Staphylococcus_aureus|0	705208	dead end				
+Bacillus_subtilis|0	359779	dead end				
+Staphylococcus_aureus|0	607752	in no genome (error or unlisted variant)	3	6130	33.4468	0
+Bacillus_subtilis|0	3540345	dead end				
+Bacillus_subtilis|0	3578140	dead end				
+Bacillus_subtilis|0	3018012	dead end				
+Listeria_monocytogenes|0	2309802	other side branches				
+Staphylococcus_aureus|0	766323	dead end				
+Bacillus_subtilis|0	213173	dead end				
+Staphylococcus_aureus|0	789903	in no genome (error or unlisted variant)	2	267	27.0	0
+Listeria_monocytogenes|0	382625	dead end				
+Staphylococcus_aureus|0	635696	dead end				
+Listeria_monocytogenes|0	352296	dead end				
+Bacillus_subtilis|0	958798	dead end				
+Listeria_monocytogenes|0	406911	in no genome (error or unlisted variant)	2	266	56.0769	0
+Bacillus_subtilis|0	2189262	dead end				
+Bacillus_subtilis|0	519888	dead end				
+Bacillus_subtilis|0	3653945	dead end				
+Listeria_monocytogenes|0	2954574	dead end				
+Staphylococcus_aureus|0	530000	in no genome (error or unlisted variant)	2	266	33.1481	0
+Listeria_monocytogenes|0	908216	dead end				
+Staphylococcus_aureus|0	800793	other side branches				
+Listeria_monocytogenes|0	2566946	in no genome (error or unlisted variant)	2	265	32.0	0
+Listeria_monocytogenes|0	413154	other side branches				
+Staphylococcus_aureus|0	311945	dead end				

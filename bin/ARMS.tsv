@@ -1,0 +1,9 @@
+arm	commit	description
+master	b6a99e5	original
+perf	843b6c2	speedups only, output identical to master
+mulfix	9b6cba4	perf + iterate multiplicity fix
+fix	510d399	mulfix + 1-pass mercy fix
+mulmin	510d399*	fix, but keeps the minimum instead of the maximum of conflicting multiplicities (sensitivity check only)
+v1.1.3	bioconda	official release (2018-03), before the multiplicity regression of 2018-11-25
+fix2	d7d2618	fix + multiplicity from the rarest part and read support
+x_*	prototype	rules tried before fix2: mean (= fix), min, count, mincount

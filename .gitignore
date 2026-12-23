@@ -1,0 +1,21 @@
+# only code, tables and figures are versioned. Data is made by scripts/get_data.sh, tools by setup/setup_tools.sh
+/*
+!/.gitignore
+!/README.md
+!/FINDINGS.md
+!/scripts/
+!/setup/
+/setup/claude_memory/
+/setup/*.log
+!/bin/
+/bin/*
+!/bin/ARMS.tsv
+!/figures/
+!/results/
+/results/quast/
+/results/kmer/
+/results/indels/
+/results/chimera/
+/results/kmer_genome.tsv.gz
+__pycache__/
+*.part
