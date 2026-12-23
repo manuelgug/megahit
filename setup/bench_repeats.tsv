@@ -1,0 +1,5 @@
+set	repeats	warmup
+# large sets: one run takes so long that a warm-up changes nothing. Reads are loaded into the page cache before the first run
+gut	3	0
+gut_hmp	3	0
+ocean	2	0

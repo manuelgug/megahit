@@ -17,6 +17,8 @@ The 30 communities with known genomes are simulated, or mocks. This part asks wh
 ## Speed
 `scripts/bench.sh`: 16 threads, 3 repeats after a warm-up, idle computer, rotated order.
 
+Changed on 2026-12-23 at 20:15, while the first assemblies were running and before any speed run: 2 repeats for `ocean` and no warm-up run for the three samples, because one `ocean` run takes far longer than expected (`setup/bench_repeats.tsv`).
+
 ## Contigs of the speedups
 `local1` must have the same contigs as `master2` (`contigs_digest`). If they differ, repeat with 1 thread.
 
