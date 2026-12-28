@@ -3,7 +3,7 @@
 #   default: -t 8 -r 5 -s "real3 ctl_ani99_r30_s1", arms: master perf fix fix2
 #   -c 0-15   pin to these CPUs (taskset). Use it on CPUs with fast and slow cores
 # Sets in setup/bench_repeats.tsv have their own number of repeats
-#   -f        run even if the computer is busy;  MEM=48e9 sets megahit -m (default 8e9)
+#   -f        run even if the computer is busy;  MEM=48e9 sets megahit -m (default 8e9); KEEP=1 keeps the contigs in speed_idle/contigs
 # Appends to results/speed_idle.tsv; logs stay in speed_idle/. Show with: python3 scripts/speed_table.py results/speed_idle.tsv
 E=$(cd "$(dirname "$0")/.." && pwd); cd "$E" || exit 1; T=8; N=5; PIN=; F=0; S="real3 ctl_ani99_r30_s1"
 while getopts "t:r:c:s:f" o; do case $o in t) T=$OPTARG;; r) N=$OPTARG;; c) PIN="taskset -c $OPTARG";; s) S=$OPTARG;; f) F=1;; *) exit 1;; esac; done; shift $((OPTIND - 1))
@@ -20,6 +20,6 @@ N0=$N; for n in $S; do cat reads/${n}_[12].fq.gz > /dev/null          # reads in
   for a in "${B[@]}"; do o=speed_idle/$ID.$n.$a.$r; L=$(cut -d' ' -f1 /proc/loadavg)
    /usr/bin/time -f "%e %U %S %M" -o $o.time $PIN bin/$a/megahit -1 reads/${n}_1.fq.gz -2 reads/${n}_2.fq.gz -t $T -m ${MEM:-8e9} -o $o >/dev/null 2>&1 || { echo "FAILED $o"; exit 1; }
    [ $r = 0 ] || python3 scripts/parse_time.py $n $a $r $o $T $L $ID >> $O; echo "$n $a $r: $(cut -d' ' -f1 < $o.time) s"
-   mkdir -p speed_idle/logs; mv $o/log speed_idle/logs/$ID.$n.$a.$r.log; md5sum < $o/final.contigs.fa > speed_idle/logs/$ID.$n.$a.$r.md5; rm -r $o
+   mkdir -p speed_idle/logs; mv $o/log speed_idle/logs/$ID.$n.$a.$r.log; md5sum < $o/final.contigs.fa > speed_idle/logs/$ID.$n.$a.$r.md5; [ -z "$KEEP" ] || { mkdir -p speed_idle/contigs; mv $o/final.contigs.fa speed_idle/contigs/$ID.$n.$a.$r.fa; }; rm -r $o
   done; done; done
 python3 scripts/speed_table.py $O

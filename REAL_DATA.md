@@ -19,6 +19,8 @@ The 30 communities with known genomes are simulated, or mocks. This part asks wh
 
 Changed on 2026-12-23 at 20:15, while the first assemblies were running and before any speed run: 2 repeats for `ocean` and no warm-up run for the three samples, because one `ocean` run takes far longer than expected (`setup/bench_repeats.tsv`).
 
+Changed on 2026-12-28, before measuring: upstream merged #405 and #406 while the ocean was being measured, so speed is measured again on the new upstream e234225: `master3` (upstream), `speed2` (pull requests 1-3), `all2` (1-4). The contigs of these runs are kept, to compare them with those of the quality part and to see how much repeated runs of one version differ.
+
 ## Contigs of the speedups
 `local1` must have the same contigs as `master2` (`contigs_digest`). If they differ, repeat with 1 thread.
 
