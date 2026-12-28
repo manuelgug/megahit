@@ -64,3 +64,47 @@ powersave
 igzip
 pigz
 g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== 20261228_111827 threads=8 pin='' repeats=3
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+CPU(s) scaling MHz:                      79%
+CPU max MHz:                             5100.0000
+CPU min MHz:                             800.0000
+Mem:              62           7          21           0          34          55
+powersave
+igzip
+pigz
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== 20261228_113539 threads=16 pin='' repeats=3
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+CPU(s) scaling MHz:                      72%
+CPU max MHz:                             5100.0000
+CPU min MHz:                             800.0000
+Mem:              62           6          21           0          34          55
+powersave
+igzip
+pigz
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== 20261228_120437 threads=16 pin='' repeats=3
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+CPU(s) scaling MHz:                      64%
+CPU max MHz:                             5100.0000
+CPU min MHz:                             800.0000
+Mem:              62           6          20           0          34          55
+powersave
+igzip
+pigz
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== 20261228_144921 threads=16 pin='' repeats=3
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+CPU(s) scaling MHz:                      65%
+CPU max MHz:                             5100.0000
+CPU min MHz:                             800.0000
+Mem:              62           9          13           1          40          53
+powersave
+igzip
+pigz
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
