@@ -18,3 +18,13 @@ all1	697e1c2bc8	fix(iterate): restore multiplicity of iterative edges
 prsort	b328a3c0c1	perf(sorting): partition sequences among threads by bases
 prasm	30c7dd9872	perf(assembly): balance threads when writing contigs
 prlocal	5e6ca2199f	perf(idba): use vectors in ContigGraphPath
+master3	e2342251ca	Merge pull request #405 from jeremyratcliffgdm/sdbg-pruning-traversal
+p1	45e763f05c	perf(sorting): partition sequences among threads by bases
+p2	2357c7465f	perf(assembly): balance threads when writing contigs
+p3	422f5e5577	perf(idba): use vectors in ContigGraphPath
+p4	9be707bdf8	fix(iterate): restore multiplicity of iterative edges
+speed2	e748d12d71	Merge branch 'v2/local-assembly' into HEAD
+all2	4a8b77fd6f	Merge branch 'v2/multiplicity' into HEAD
+x_d15	712295e113	fix3 run with --disconnect-ratio 0.15 (experiment, 10 communities)
+x_d20	712295e113	fix3 run with --disconnect-ratio 0.20 (experiment, 10 communities)
+x_d30	712295e113	fix3 run with --disconnect-ratio 0.30 (experiment, 10 communities)

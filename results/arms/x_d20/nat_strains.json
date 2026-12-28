@@ -1,0 +1,37 @@
+{
+ "set": "nat_strains",
+ "arm": "x_d20",
+ "commit": null,
+ "key": "f0db5ea7d93f",
+ "contigs_digest": "dc9c5a65ec536c6cee3bb96e1e3227e2",
+ "metrics": {
+  "N50": 67317,
+  "NGA50": 29558,
+  "auNGA": 70257.3,
+  "largest alignment": 540953,
+  "contigs": 2500,
+  "genome %": 68.524,
+  "duplication ratio": 1.004,
+  "misassemblies": 12,
+  "local misassemblies": 5,
+  "chimeric contigs": 10,
+  "% bp in chimeric": 0.9,
+  "indels>=10bp": 62,
+  "deleted bp": 8434,
+  "mismatches/100k": 33.48,
+  "indels/100k": 1.02,
+  "kmer recall": 0.945662,
+  "false kmers": 68032,
+  "strain switches": 4938,
+  "single recall": 0.99923,
+  "major recall": 0.964305,
+  "minor recall": 0.564745
+ },
+ "chimera_kinds": {
+  "species": 0,
+  "strain": 6,
+  "replicon": 0,
+  "relocation": 4,
+  "inversion": 0
+ }
+}
