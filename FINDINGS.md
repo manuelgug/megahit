@@ -6,7 +6,7 @@ Upstream merged #403 and #404 on 2026-12-23. Everything was redone on that versi
 |---|---|---|
 | `perf/speedups` (7 commits) | `perf2` | same as before in all 30 communities |
 | `fix/iterate-multiplicity` (1 commit) | `fix3` | same as `fix2` in all 30, so the quality results below apply |
-| `eval/speedups-and-fix`: both | `both` | same as `fix2` in the 3 quick communities |
+| both (tag `eval/speedups-and-fix`) | `both` | same as `fix2` in the 3 quick communities |
 | `perf/gzip-reader`, `fix/kmin-1pass-mercy` | `gzip`, `kmin1` | same as `master2` in the 3 quick communities (default mode) |
 
 `nat_ecolimix` is the one exception for `perf2` and `master2` against `perf`: it differs with 4 threads, where every version has two possible results, and is identical with 1 thread.

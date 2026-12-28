@@ -13,3 +13,8 @@ master2	1eda85914e	original after upstream #403 and #404
 both	38fa690719	perf2 + fix3: the 7 speedups and the multiplicity fix together
 kmin1	fb9a56879c	master2 + the --kmin-1pass fix
 gzip	251110f761	master2 + igzip/pigz for .gz input
+local1	0f24dac7dd	perf(idba): use vectors in ContigGraphPath
+all1	697e1c2bc8	fix(iterate): restore multiplicity of iterative edges
+prsort	b328a3c0c1	perf(sorting): partition sequences among threads by bases
+prasm	30c7dd9872	perf(assembly): balance threads when writing contigs
+prlocal	5e6ca2199f	perf(idba): use vectors in ContigGraphPath

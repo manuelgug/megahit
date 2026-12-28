@@ -1,0 +1,24 @@
+{
+ "contigs": 124121,
+ "total": 293547125,
+ "N50": 2631,
+ "auN": 10891.323585264206,
+ "largest": 329829,
+ "testable": 212542482,
+ "false_joins": 2796,
+ "false_joins_per_10Mb": 131.55017169696927,
+ "contigs_with_false_join": 2552,
+ "large_indels": 1384,
+ "large_indels_per_10Mb": 65.11639400164717,
+ "wrong_bases_per_100kb": 149.10992326327423,
+ "bases_depth5": 219450854,
+ "corrected_auN": 10858.061498721883,
+ "corrected_N50": 2614,
+ "hifi_bases_99": 2033422980,
+ "hifi_bases_999": 399520143,
+ "control": {
+  "joins": 200,
+  "found": 200,
+  "extra": 11
+ }
+}

@@ -1,0 +1,6 @@
+gut master2 local1: SAME 109799 109799 circular with another start: 26 only in 1: [] only in 2: []
+gut master2 all1: DIFFERENT 109799 120019 circular with another start: 36 only in 1: 28685 contigs only in 2: 38905 contigs
+ocean master2 local1: DIFFERENT 814381 814382 circular with another start: 326 only in 1: [7543, 7801] only in 2: [305, 7543, 7664]
+ocean master2 all1: DIFFERENT 814381 840915 circular with another start: 505 only in 1: 548953 contigs only in 2: 575487 contigs
+gut_hmp master2 local1: SAME 30094 30094 circular with another start: 10 only in 1: [] only in 2: []
+gut_hmp master2 all1: DIFFERENT 30094 31342 circular with another start: 3 only in 1: 6013 contigs only in 2: 7261 contigs
