@@ -1,0 +1,26 @@
+DIFFERENT 814379 814379 circular with another start: 1178 only in 1: [310, 443, 1632, 7543] only in 2: [344, 350, 1621, 7543] ocean.speed2.1.fa ocean.speed2.2.fa
+DIFFERENT 814379 814382 circular with another start: 1618 only in 1: [443, 553, 683, 933, 1236, 2064, 2240, 7801, 10249] only in 2: [285, 305, 321, 344, 834, 933, 1224, 1589, 1679, 2220, 7664, 8809] ocean.speed2.1.fa asm/ocean/local1/final.contigs.fa
+DIFFERENT 814380 814379 circular with another start: 1531 only in 1: [443, 504, 1632, 1939, 7543] only in 2: [344, 1621, 2240, 7543] ocean.master3.2.fa ocean.speed2.2.fa
+DIFFERENT 814381 814379 circular with another start: 1220 only in 1: [225, 225, 350, 433, 1621, 7543] only in 2: [310, 517, 1632, 7543] ocean.master3.1.fa ocean.speed2.1.fa
+DIFFERENT 814381 814379 circular with another start: 1258 only in 1: [225, 225, 433, 443] only in 2: [344, 517] ocean.master3.1.fa ocean.speed2.2.fa
+DIFFERENT 814381 814380 circular with another start: 939 only in 1: [225, 225, 433, 1621, 2240, 7543] only in 2: [504, 517, 1632, 1939, 7543] ocean.master3.1.fa ocean.master3.2.fa
+DIFFERENT 814381 814381 circular with another start: 1769 only in 1: [225, 225, 350, 433, 443, 553, 683, 933, 1236, 1621, 2064, 2240, 10249] only in 2: [285, 310, 321, 344, 517, 834, 933, 1224, 1589, 1632, 1679, 2220, 8809] ocean.master3.1.fa asm/ocean/master2/final.contigs.fa
+DIFFERENT 840916 840915 circular with another start: 1829 only in 1: [281, 350, 354, 1014] only in 2: [345, 350, 1014] ocean.all2.1.fa asm/ocean/all1/final.contigs.fa
+SAME 109799 109799 circular with another start: 103 only in 1: [] only in 2: [] gut.master3.1.fa asm/gut/master2/final.contigs.fa
+SAME 109799 109799 circular with another start: 103 only in 1: [] only in 2: [] gut.speed2.1.fa gut.speed2.2.fa
+SAME 109799 109799 circular with another start: 121 only in 1: [] only in 2: [] gut.speed2.1.fa asm/gut/local1/final.contigs.fa
+SAME 109799 109799 circular with another start: 57 only in 1: [] only in 2: [] gut.master3.1.fa gut.master3.2.fa
+SAME 109799 109799 circular with another start: 82 only in 1: [] only in 2: [] gut.master3.2.fa gut.speed2.2.fa
+SAME 109799 109799 circular with another start: 88 only in 1: [] only in 2: [] gut.master3.1.fa gut.speed2.1.fa
+SAME 109799 109799 circular with another start: 88 only in 1: [] only in 2: [] gut.master3.1.fa gut.speed2.2.fa
+SAME 120019 120019 circular with another start: 125 only in 1: [] only in 2: [] gut.all2.1.fa asm/gut/all1/final.contigs.fa
+SAME 120019 120019 circular with another start: 66 only in 1: [] only in 2: [] gut.all2.1.fa gut.all2.2.fa
+SAME 30094 30094 circular with another start: 12 only in 1: [] only in 2: [] gut_hmp.master3.1.fa gut_hmp.master3.2.fa
+SAME 30094 30094 circular with another start: 13 only in 1: [] only in 2: [] gut_hmp.master3.2.fa gut_hmp.speed2.2.fa
+SAME 30094 30094 circular with another start: 14 only in 1: [] only in 2: [] gut_hmp.master3.1.fa gut_hmp.speed2.1.fa
+SAME 30094 30094 circular with another start: 17 only in 1: [] only in 2: [] gut_hmp.master3.1.fa asm/gut_hmp/master2/final.contigs.fa
+SAME 30094 30094 circular with another start: 17 only in 1: [] only in 2: [] gut_hmp.master3.1.fa gut_hmp.speed2.2.fa
+SAME 30094 30094 circular with another start: 17 only in 1: [] only in 2: [] gut_hmp.speed2.1.fa gut_hmp.speed2.2.fa
+SAME 31342 31342 circular with another start: 10 only in 1: [] only in 2: [] gut_hmp.all2.1.fa asm/gut_hmp/all1/final.contigs.fa
+SAME 31342 31342 circular with another start: 9 only in 1: [] only in 2: [] gut_hmp.all2.1.fa gut_hmp.all2.2.fa
+SAME 840916 840916 circular with another start: 1291 only in 1: [] only in 2: [] ocean.all2.1.fa ocean.all2.2.fa
