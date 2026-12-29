@@ -1,0 +1,12 @@
+ctl_ani99_r30_s1 8 assemble commands
+ctl_ani99_r30_s1   upstream         wall   35.21 (+0.0%)  cpu   35.19 (+0.0%)
+ctl_ani99_r30_s1   +1 out-degree    wall   34.80 (-1.2%)  cpu   34.78 (-1.1%)
+ctl_ani99_r30_s1   +2 paths once    wall   38.31 (+8.8%)  cpu   38.29 (+8.8%)
+ctl_ani99_r30_s1   +3 tips by node  wall   35.24 (+0.1%)  cpu   35.22 (+0.1%)
+ctl_ani99_r30_s1   +4 chunks        wall   34.99 (-0.6%)  cpu   34.98 (-0.6%)
+real3 8 assemble commands
+real3              upstream         wall   76.29 (+0.0%)  cpu   76.27 (+0.0%)
+real3              +1 out-degree    wall   75.80 (-0.6%)  cpu   75.77 (-0.7%)
+real3              +2 paths once    wall   81.46 (+6.8%)  cpu   81.42 (+6.8%)
+real3              +3 tips by node  wall   76.28 (-0.0%)  cpu   76.24 (-0.0%)
+real3              +4 chunks        wall   75.97 (-0.4%)  cpu   75.95 (-0.4%)

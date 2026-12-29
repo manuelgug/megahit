@@ -1,3 +1,53 @@
+# Findings: fourth round, new upstream and real metagenomes (2026-12-29)
+
+Upstream merged #405 (graph cleaning) and #406 (`iterate`) on 2026-12-23. Everything was moved to that version (e234225, `master3` here), one branch per pull request:
+
+| branch | version here | contigs |
+|---|---|---|
+| `pr/sorting` | `p1` | same as upstream |
+| `pr/assembly` | `p2` | same as upstream |
+| `pr/local-assembly` | `p3` | same as upstream |
+| `pr/multiplicity` | `p4` | same as `fix3`, so the quality results below apply |
+| 1-3 together (tag `eval/speedups-2`) | `speed2` | same as upstream in all 30 communities |
+| 1-4 together (tag `eval/all-2`) | `all2` | same as `fix3` in all 30 communities |
+
+`p1`-`p4` were compared in the 3 quick communities. In the two real gut samples the speedups give the same contigs as upstream. In the ocean, 2-6 of 814,000 contigs differ, and two runs of upstream itself differ in 5-6 (`results/real/same_contigs_repeats.txt`).
+
+## Speed against upstream e234225 (`scripts/pr_tables.py`)
+| | speedups (1-3) | with the fix (1-4) | sorting | assembly | local assembly |
+|---|---|---|---|---|---|
+| `real3` | -22% | -10% | 7.4% | 0.6% | 14.0% |
+| `ctl_ani99_r30_s1` | -26% | +1% | 7.3% | 0.6% | 18.3% |
+| `zymo_even` | -21% | -3% | 6.1% | 1.4% | 13.5% |
+| `gut` | -16% | -4% | 3.7% | 0.3% | 12.2% |
+| `gut_hmp` (2 rounds) | -13% | -11% | 4.0% | -0.7% | 9.9% |
+| `ocean` (2 rounds) | -34% | -24% | 2.2% | -0.4% | 31.7% |
+
+The last three columns are the share of a whole run that each topic saves. The CPU overheated and throttled for 7-9% of the ocean runs, about equally in all versions.
+
+**`pr/assembly` is not worth it any more.** #405 took its gain. Timed one by one with 1 thread, none of its commits is more than about 1% faster than upstream, and the second one is 7-9% slower until the third makes up for it (`results/pr2_commits_1thread.txt`).
+
+## Real metagenomes (method and plan: REAL_DATA.md)
+Upstream -> all four, judged with HiFi reads of the same sample:
+
+| | gut | ocean |
+|---|---|---|
+| False joins per 10 Mb | 171 -> **96** | 132 -> **112** |
+| Large indels per 10 Mb | 38.7 -> **19.5** | 65.1 -> **57.9** |
+| Wrong bases per 100 kb | 21.2 -> **16.6** | 149 -> **134** |
+| HiFi bases aligned at 99% | 38.2% -> **40.5%** | 14.0% -> **15.4%** |
+| N50, contigs of 1 kb or more | **8,031** -> 6,224 | **2,631** -> 2,434 |
+| Largest contig (kb) | 445 -> **485** | **330** -> 235 |
+| Bins, high / medium quality | 1/10 -> 2/10 | **4/20** -> 0/19 |
+
+**Ocean bins.** Bins with at least 70% completeness and at most 5% contamination go from 14 to 7. At least 99% of the sequence of the lost ones is still in the assembly, but up to 48% of a bin is now in contigs under 2.5 kb, which MetaBAT2 ignores (`results/real/ocean_lost_bins.txt`). The lost bins did not have more false joins than the kept ones: 20 and 16 per 10 Mb, p = 0.78 (`results/real/ocean_bin_joins.txt`).
+
+## Why the fix shortens contigs, measured without skipped sequence
+QUAST splits alignments only at gaps of 1 kb or more. When they are also split at indels of 10 bp or more (`scripts/strict.py`), auNGA is better with the fix in 7 of the 8 communities without close strains, and in 4 of the 22 with them. There, contigs end where the rarer strain branches off.
+`--disconnect-ratio` above 0.1 gives longer contigs and brings errors back: chimeric contigs in 10 communities are 71 before the fix, 6 with it, and 13, 22 and 68 with 0.15, 0.2 and 0.3.
+
+---
+
 # Findings: third round, on the current upstream (2026-12-23)
 
 Upstream merged #403 and #404 on 2026-12-23. Everything was redone on that version (1eda859, `master2` here), one topic per branch:

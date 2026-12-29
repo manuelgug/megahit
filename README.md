@@ -16,10 +16,11 @@ Then for each revision (branch, tag or commit of `../megahit`, or of `$MEGAHIT_R
     scripts/eval.sh <revision>                           # all 30: the evidence
     scripts/eval.sh <revision> --against fix2            # another baseline than perf
     scripts/eval.sh <revision> --expect-same             # speedups and refactors: fails if any contig changes
-    BASE=master2 scripts/bench.sh master2 <arm>          # speed of whole runs, on an idle computer (or eval.sh --bench)
+    BASE=master3 scripts/bench.sh master3 <arm>          # speed of whole runs, on an idle computer (or eval.sh --bench)
+    scripts/bench_resume.sh <run id> <set> <threads> <repeats> master3 <arm>   # the same for long runs: can be started again after a crash
     scripts/stage_bench.py <base> <tip>                  # speed of every commit in between, stage by stage
 
-`master2` is upstream at 1eda859 (after #403 and #404) and gives the same contigs as `perf`, the default baseline.
+`master3` is upstream at e234225 (after #405 and #406), `master2` at 1eda859 (after #403 and #404). Both give the same contigs as `perf`, the default baseline.
 Measure a fix without the speedups, or its cost stays hidden.
 
 The report goes to `results/reports/<new>_vs_<base>.md`, the scores to `results/arms/<arm>/<community>.json`. Commit both, and `bin/ARMS.tsv`.
@@ -49,6 +50,9 @@ Not covered: the compiler is the one of the computer (contigs were the same on t
 - `zymo_even`: first 2.5 M read pairs of ERR2984773 (MiSeq). `zymo_log`: first 4 M pairs of ERR2935805 (HiSeq). ZymoBIOMICS mocks.
 - `real3`: the 860,061 pairs of `zymo_even` listed in `setup/real3_spots.txt.gz`, from three bacteria.
 - Simulated reads: wgsim, 2x150, 0.4% error, insert 350 +- 50.
+
+## Real metagenomes
+Two samples with Illumina and HiFi reads (human gut, surface ocean) and one without HiFi reads (gut, HMP). REAL_DATA.md has the plan, which was fixed before assembling, and the metrics. `scripts/get_real.sh` downloads them, `scripts/eval_real.sh` assembles and scores. Results: `results/real/`.
 
 ## Folders
 | Folder | Content |

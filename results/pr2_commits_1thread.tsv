@@ -1,0 +1,240 @@
+ctl_ani99_r30_s1	upstream	0	0	7.526	7.523	0
+ctl_ani99_r30_s1	+1 out-degree	0	0	7.439	7.434	0
+ctl_ani99_r30_s1	+2 paths once	0	0	7.935	7.933	0
+ctl_ani99_r30_s1	+3 tips by node	0	0	7.663	7.661	0
+ctl_ani99_r30_s1	+4 chunks	0	0	7.631	7.629	0
+ctl_ani99_r30_s1	+1 out-degree	0	1	5.496	5.494	0
+ctl_ani99_r30_s1	+2 paths once	0	1	6.073	6.069	0
+ctl_ani99_r30_s1	+3 tips by node	0	1	5.628	5.626	0
+ctl_ani99_r30_s1	+4 chunks	0	1	5.605	5.604	0
+ctl_ani99_r30_s1	upstream	0	1	5.644	5.639	0
+ctl_ani99_r30_s1	+2 paths once	0	2	4.549	4.546	0
+ctl_ani99_r30_s1	+3 tips by node	0	2	4.115	4.113	0
+ctl_ani99_r30_s1	+4 chunks	0	2	4.091	4.090	0
+ctl_ani99_r30_s1	upstream	0	2	4.195	4.192	0
+ctl_ani99_r30_s1	+1 out-degree	0	2	4.114	4.113	0
+ctl_ani99_r30_s1	+3 tips by node	0	3	3.635	3.634	0
+ctl_ani99_r30_s1	+4 chunks	0	3	3.629	3.628	0
+ctl_ani99_r30_s1	upstream	0	3	3.617	3.616	0
+ctl_ani99_r30_s1	+1 out-degree	0	3	3.586	3.585	0
+ctl_ani99_r30_s1	+2 paths once	0	3	4.025	4.024	0
+ctl_ani99_r30_s1	+4 chunks	0	4	3.589	3.588	0
+ctl_ani99_r30_s1	upstream	0	4	3.666	3.664	0
+ctl_ani99_r30_s1	+1 out-degree	0	4	3.592	3.591	0
+ctl_ani99_r30_s1	+2 paths once	0	4	4.070	4.068	0
+ctl_ani99_r30_s1	+3 tips by node	0	4	3.602	3.601	0
+ctl_ani99_r30_s1	upstream	0	5	3.540	3.539	0
+ctl_ani99_r30_s1	+1 out-degree	0	5	3.530	3.529	0
+ctl_ani99_r30_s1	+2 paths once	0	5	3.923	3.922	0
+ctl_ani99_r30_s1	+3 tips by node	0	5	3.513	3.511	0
+ctl_ani99_r30_s1	+4 chunks	0	5	3.498	3.497	0
+ctl_ani99_r30_s1	+1 out-degree	0	6	3.529	3.528	0
+ctl_ani99_r30_s1	+2 paths once	0	6	3.939	3.937	0
+ctl_ani99_r30_s1	+3 tips by node	0	6	3.559	3.558	0
+ctl_ani99_r30_s1	+4 chunks	0	6	3.493	3.492	0
+ctl_ani99_r30_s1	upstream	0	6	3.553	3.551	0
+ctl_ani99_r30_s1	+2 paths once	0	7	3.824	3.823	0
+ctl_ani99_r30_s1	+3 tips by node	0	7	3.428	3.427	0
+ctl_ani99_r30_s1	+4 chunks	0	7	3.426	3.424	0
+ctl_ani99_r30_s1	upstream	0	7	3.394	3.393	0
+ctl_ani99_r30_s1	+1 out-degree	0	7	3.388	3.387	0
+ctl_ani99_r30_s1	+1 out-degree	1	0	7.519	7.516	0
+ctl_ani99_r30_s1	+2 paths once	1	0	7.932	7.929	0
+ctl_ani99_r30_s1	+3 tips by node	1	0	7.786	7.783	0
+ctl_ani99_r30_s1	+4 chunks	1	0	7.671	7.669	0
+ctl_ani99_r30_s1	upstream	1	0	7.602	7.598	0
+ctl_ani99_r30_s1	+2 paths once	1	1	6.000	5.998	0
+ctl_ani99_r30_s1	+3 tips by node	1	1	5.647	5.645	0
+ctl_ani99_r30_s1	+4 chunks	1	1	5.596	5.594	0
+ctl_ani99_r30_s1	upstream	1	1	5.574	5.571	0
+ctl_ani99_r30_s1	+1 out-degree	1	1	5.535	5.533	0
+ctl_ani99_r30_s1	+3 tips by node	1	2	4.140	4.138	0
+ctl_ani99_r30_s1	+4 chunks	1	2	4.098	4.097	0
+ctl_ani99_r30_s1	upstream	1	2	4.171	4.166	0
+ctl_ani99_r30_s1	+1 out-degree	1	2	4.128	4.124	0
+ctl_ani99_r30_s1	+2 paths once	1	2	4.548	4.545	0
+ctl_ani99_r30_s1	+4 chunks	1	3	3.673	3.669	0
+ctl_ani99_r30_s1	upstream	1	3	3.668	3.665	0
+ctl_ani99_r30_s1	+1 out-degree	1	3	3.644	3.641	0
+ctl_ani99_r30_s1	+2 paths once	1	3	4.067	4.062	0
+ctl_ani99_r30_s1	+3 tips by node	1	3	3.671	3.669	0
+ctl_ani99_r30_s1	upstream	1	4	3.640	3.636	0
+ctl_ani99_r30_s1	+1 out-degree	1	4	3.589	3.588	0
+ctl_ani99_r30_s1	+2 paths once	1	4	4.015	4.011	0
+ctl_ani99_r30_s1	+3 tips by node	1	4	3.628	3.624	0
+ctl_ani99_r30_s1	+4 chunks	1	4	3.623	3.619	0
+ctl_ani99_r30_s1	+1 out-degree	1	5	3.548	3.544	0
+ctl_ani99_r30_s1	+2 paths once	1	5	3.981	3.977	0
+ctl_ani99_r30_s1	+3 tips by node	1	5	3.576	3.573	0
+ctl_ani99_r30_s1	+4 chunks	1	5	3.521	3.520	0
+ctl_ani99_r30_s1	upstream	1	5	3.567	3.561	0
+ctl_ani99_r30_s1	+2 paths once	1	6	3.959	3.956	0
+ctl_ani99_r30_s1	+3 tips by node	1	6	3.552	3.551	0
+ctl_ani99_r30_s1	+4 chunks	1	6	3.598	3.594	0
+ctl_ani99_r30_s1	upstream	1	6	3.545	3.543	0
+ctl_ani99_r30_s1	+1 out-degree	1	6	3.532	3.530	0
+ctl_ani99_r30_s1	+3 tips by node	1	7	3.481	3.479	0
+ctl_ani99_r30_s1	+4 chunks	1	7	3.418	3.416	0
+ctl_ani99_r30_s1	upstream	1	7	3.421	3.419	0
+ctl_ani99_r30_s1	+1 out-degree	1	7	3.408	3.407	0
+ctl_ani99_r30_s1	+2 paths once	1	7	3.829	3.827	0
+ctl_ani99_r30_s1	+2 paths once	2	0	7.970	7.967	0
+ctl_ani99_r30_s1	+3 tips by node	2	0	7.555	7.553	0
+ctl_ani99_r30_s1	+4 chunks	2	0	7.626	7.623	0
+ctl_ani99_r30_s1	upstream	2	0	7.625	7.622	0
+ctl_ani99_r30_s1	+1 out-degree	2	0	7.508	7.506	0
+ctl_ani99_r30_s1	+3 tips by node	2	1	5.567	5.564	0
+ctl_ani99_r30_s1	+4 chunks	2	1	5.614	5.611	0
+ctl_ani99_r30_s1	upstream	2	1	5.702	5.700	0
+ctl_ani99_r30_s1	+1 out-degree	2	1	5.515	5.513	0
+ctl_ani99_r30_s1	+2 paths once	2	1	6.015	6.013	0
+ctl_ani99_r30_s1	+4 chunks	2	2	4.134	4.133	0
+ctl_ani99_r30_s1	upstream	2	2	4.112	4.111	0
+ctl_ani99_r30_s1	+1 out-degree	2	2	4.159	4.155	0
+ctl_ani99_r30_s1	+2 paths once	2	2	4.504	4.503	0
+ctl_ani99_r30_s1	+3 tips by node	2	2	4.109	4.108	0
+ctl_ani99_r30_s1	upstream	2	3	3.615	3.613	0
+ctl_ani99_r30_s1	+1 out-degree	2	3	3.605	3.604	0
+ctl_ani99_r30_s1	+2 paths once	2	3	4.047	4.045	0
+ctl_ani99_r30_s1	+3 tips by node	2	3	3.662	3.661	0
+ctl_ani99_r30_s1	+4 chunks	2	3	3.652	3.651	0
+ctl_ani99_r30_s1	+1 out-degree	2	4	3.616	3.615	0
+ctl_ani99_r30_s1	+2 paths once	2	4	4.019	4.015	0
+ctl_ani99_r30_s1	+3 tips by node	2	4	3.647	3.643	0
+ctl_ani99_r30_s1	+4 chunks	2	4	3.549	3.548	0
+ctl_ani99_r30_s1	upstream	2	4	3.670	3.665	0
+ctl_ani99_r30_s1	+2 paths once	2	5	3.966	3.965	0
+ctl_ani99_r30_s1	+3 tips by node	2	5	3.538	3.537	0
+ctl_ani99_r30_s1	+4 chunks	2	5	3.496	3.495	0
+ctl_ani99_r30_s1	upstream	2	5	3.509	3.508	0
+ctl_ani99_r30_s1	+1 out-degree	2	5	3.488	3.488	0
+ctl_ani99_r30_s1	+3 tips by node	2	6	3.527	3.526	0
+ctl_ani99_r30_s1	+4 chunks	2	6	3.495	3.493	0
+ctl_ani99_r30_s1	upstream	2	6	3.523	3.522	0
+ctl_ani99_r30_s1	+1 out-degree	2	6	3.505	3.503	0
+ctl_ani99_r30_s1	+2 paths once	2	6	3.953	3.952	0
+ctl_ani99_r30_s1	+4 chunks	2	7	3.441	3.440	0
+ctl_ani99_r30_s1	upstream	2	7	3.420	3.420	0
+ctl_ani99_r30_s1	+1 out-degree	2	7	3.380	3.379	0
+ctl_ani99_r30_s1	+2 paths once	2	7	3.822	3.821	0
+ctl_ani99_r30_s1	+3 tips by node	2	7	3.450	3.448	0
+real3	upstream	0	0	20.582	20.575	0
+real3	+1 out-degree	0	0	20.541	20.535	0
+real3	+2 paths once	0	0	21.454	21.448	0
+real3	+3 tips by node	0	0	20.773	20.767	0
+real3	+4 chunks	0	0	20.775	20.767	0
+real3	+1 out-degree	0	1	10.884	10.881	0
+real3	+2 paths once	0	1	11.557	11.553	0
+real3	+3 tips by node	0	1	10.979	10.975	0
+real3	+4 chunks	0	1	10.999	10.995	0
+real3	upstream	0	1	11.006	10.993	0
+real3	+2 paths once	0	2	9.451	9.442	0
+real3	+3 tips by node	0	2	8.677	8.674	0
+real3	+4 chunks	0	2	8.647	8.645	0
+real3	upstream	0	2	8.673	8.670	0
+real3	+1 out-degree	0	2	8.628	8.625	0
+real3	+3 tips by node	0	3	7.771	7.768	0
+real3	+4 chunks	0	3	7.710	7.708	0
+real3	upstream	0	3	7.839	7.836	0
+real3	+1 out-degree	0	3	7.708	7.706	0
+real3	+2 paths once	0	3	8.377	8.374	0
+real3	+4 chunks	0	4	7.160	7.157	0
+real3	upstream	0	4	7.277	7.273	0
+real3	+1 out-degree	0	4	7.239	7.236	0
+real3	+2 paths once	0	4	7.840	7.838	0
+real3	+3 tips by node	0	4	7.298	7.293	0
+real3	upstream	0	5	7.063	7.059	0
+real3	+1 out-degree	0	5	7.012	7.010	0
+real3	+2 paths once	0	5	7.652	7.649	0
+real3	+3 tips by node	0	5	6.984	6.982	0
+real3	+4 chunks	0	5	6.946	6.943	0
+real3	+1 out-degree	0	6	6.951	6.949	0
+real3	+2 paths once	0	6	7.728	7.718	0
+real3	+3 tips by node	0	6	6.958	6.954	0
+real3	+4 chunks	0	6	6.891	6.889	0
+real3	upstream	0	6	6.952	6.950	0
+real3	+2 paths once	0	7	7.448	7.446	0
+real3	+3 tips by node	0	7	6.785	6.782	0
+real3	+4 chunks	0	7	6.759	6.756	0
+real3	upstream	0	7	6.865	6.863	0
+real3	+1 out-degree	0	7	6.812	6.810	0
+real3	+1 out-degree	1	0	20.552	20.545	0
+real3	+2 paths once	1	0	21.344	21.336	0
+real3	+3 tips by node	1	0	20.791	20.778	0
+real3	+4 chunks	1	0	20.843	20.833	0
+real3	upstream	1	0	20.748	20.740	0
+real3	+2 paths once	1	1	11.520	11.516	0
+real3	+3 tips by node	1	1	10.982	10.978	0
+real3	+4 chunks	1	1	11.018	11.008	0
+real3	upstream	1	1	10.915	10.910	0
+real3	+1 out-degree	1	1	10.875	10.868	0
+real3	+3 tips by node	1	2	8.720	8.715	0
+real3	+4 chunks	1	2	8.647	8.644	0
+real3	upstream	1	2	8.729	8.726	0
+real3	+1 out-degree	1	2	8.615	8.612	0
+real3	+2 paths once	1	2	9.329	9.326	0
+real3	+4 chunks	1	3	7.761	7.759	0
+real3	upstream	1	3	7.778	7.775	0
+real3	+1 out-degree	1	3	7.755	7.753	0
+real3	+2 paths once	1	3	8.441	8.439	0
+real3	+3 tips by node	1	3	7.758	7.756	0
+real3	upstream	1	4	7.262	7.260	0
+real3	+1 out-degree	1	4	7.222	7.219	0
+real3	+2 paths once	1	4	7.942	7.932	0
+real3	+3 tips by node	1	4	7.280	7.272	0
+real3	+4 chunks	1	4	7.145	7.143	0
+real3	+1 out-degree	1	5	7.017	7.015	0
+real3	+2 paths once	1	5	7.664	7.662	0
+real3	+3 tips by node	1	5	6.948	6.946	0
+real3	+4 chunks	1	5	6.947	6.946	0
+real3	upstream	1	5	6.980	6.979	0
+real3	+2 paths once	1	6	7.558	7.556	0
+real3	+3 tips by node	1	6	6.923	6.921	0
+real3	+4 chunks	1	6	6.928	6.926	0
+real3	upstream	1	6	6.952	6.951	0
+real3	+1 out-degree	1	6	6.958	6.955	0
+real3	+3 tips by node	1	7	6.800	6.798	0
+real3	+4 chunks	1	7	6.771	6.769	0
+real3	upstream	1	7	6.946	6.939	0
+real3	+1 out-degree	1	7	6.912	6.905	0
+real3	+2 paths once	1	7	7.432	7.430	0
+real3	+2 paths once	2	0	21.501	21.493	0
+real3	+3 tips by node	2	0	20.834	20.829	0
+real3	+4 chunks	2	0	20.800	20.794	0
+real3	upstream	2	0	20.724	20.718	0
+real3	+1 out-degree	2	0	20.671	20.664	0
+real3	+3 tips by node	2	1	10.996	10.992	0
+real3	+4 chunks	2	1	10.978	10.975	0
+real3	upstream	2	1	10.919	10.916	0
+real3	+1 out-degree	2	1	10.849	10.845	0
+real3	+2 paths once	2	1	11.580	11.576	0
+real3	+4 chunks	2	2	8.664	8.661	0
+real3	upstream	2	2	8.737	8.733	0
+real3	+1 out-degree	2	2	8.646	8.643	0
+real3	+2 paths once	2	2	9.457	9.454	0
+real3	+3 tips by node	2	2	8.910	8.907	0
+real3	upstream	2	3	7.729	7.727	0
+real3	+1 out-degree	2	3	7.691	7.688	0
+real3	+2 paths once	2	3	8.348	8.346	0
+real3	+3 tips by node	2	3	7.834	7.831	0
+real3	+4 chunks	2	3	7.728	7.725	0
+real3	+1 out-degree	2	4	7.168	7.166	0
+real3	+2 paths once	2	4	7.869	7.866	0
+real3	+3 tips by node	2	4	7.249	7.246	0
+real3	+4 chunks	2	4	7.186	7.183	0
+real3	upstream	2	4	7.253	7.251	0
+real3	+2 paths once	2	5	7.730	7.728	0
+real3	+3 tips by node	2	5	6.985	6.983	0
+real3	+4 chunks	2	5	6.982	6.980	0
+real3	upstream	2	5	7.036	7.034	0
+real3	+1 out-degree	2	5	7.090	7.087	0
+real3	+3 tips by node	2	6	6.954	6.951	0
+real3	+4 chunks	2	6	6.920	6.917	0
+real3	upstream	2	6	6.975	6.973	0
+real3	+1 out-degree	2	6	6.995	6.992	0
+real3	+2 paths once	2	6	7.635	7.633	0
+real3	+4 chunks	2	7	6.781	6.778	0
+real3	upstream	2	7	6.892	6.890	0
+real3	+1 out-degree	2	7	6.841	6.839	0
+real3	+2 paths once	2	7	7.486	7.483	0
+real3	+3 tips by node	2	7	6.840	6.838	0

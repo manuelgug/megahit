@@ -1,0 +1,23 @@
+before the fix (master2)
+bin	state	complete	contam	Mb	testable Mb	false joins	per 10 Mb
+b.27	lost	91.31	1.84	1.96	1.87	6	32
+b.44	lost	80.5	0.18	1.63	1.51	6	40
+b.53	lost	81.52	0.6	1.56	1.48	5	34
+b.54	lost	71.39	1.69	3.15	2.93	3	10
+b.55	lost	79.96	0.25	1.81	1.74	2	11
+b.59	lost	91.65	0.83	1.47	1.43	0	0
+b.9	lost	74.91	1.8	2.05	1.28	3	23
+all lost					12.24	25	20
+b.10	kept	75.97	0.15	1.52	1.41	0	0
+b.14	kept	73.55	0.0	1.24	1.22	4	33
+b.22	kept	92.22	1.37	1.95	1.85	4	22
+b.31	kept	80.08	0.94	1.93	1.20	2	17
+b.37	kept	85.94	3.15	1.66	1.53	8	52
+b.64	kept	85.76	1.1	2.50	2.38	0	0
+b.7	kept	91.53	0.88	4.46	4.30	4	9
+all kept					13.88	22	16
+other bins					83.17	382	46
+not in a bin					103.25	2367	229
+mean per bin, lost - kept: +3 per 10 Mb, permutation p = 0.777
+
+after the fix (all1): in bins 31, not in a bin 188 false joins per 10 Mb
