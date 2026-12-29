@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""pr_tables.py: speed tables of the pull requests, from results/speed_idle.tsv. Medians; only datasets with all repeats of the three versions.
+"""pr_tables.py: speed tables of the pull requests, from results/speed_idle.tsv. Medians; only datasets with all repeats of the three versions (gut_hmp: 2 of the 3 planned, the computer froze in the third round).
 Versions: BASE (default master3), FAST (speed2 = pull requests 1-3), ALL (all2 = 1-4). They must come from the same session."""
 import os, pandas as pd
 E = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B, F, A = (os.environ.get(k, v) for k, v in (('BASE', 'master3'), ('FAST', 'speed2'), ('ALL', 'all2')))
-S = [('real3', 'mock-3sp', 3), ('ctl_ani99_r30_s1', 'strains', 3), ('zymo_even', 'mock-even', 3), ('gut', 'gut', 3), ('gut_hmp', 'gut-hmp', 3), ('ocean', 'ocean', 2)]
+S = [('real3', 'mock-3sp', 3), ('ctl_ani99_r30_s1', 'strains', 3), ('zymo_even', 'mock-even', 3), ('gut', 'gut', 3), ('gut_hmp', 'gut-hmp', 2), ('ocean', 'ocean', 2)]
 P = [('1 sorting', ['count', 'seq2sdbg']), ('2 assembly', ['assemble']), ('3 local assembly', ['local'])]
 d = pd.read_csv(E + '/results/speed_idle.tsv', sep='\t'); d = d[d.arm.isin([B, F, A])]
 n = d[d.stage == 'TOTAL'].groupby(['set', 'arm']).rep.nunique()

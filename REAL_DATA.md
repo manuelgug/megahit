@@ -45,3 +45,5 @@ HiFi reads are a sample of the community, not the full truth. Rare species are n
 - Fewer bins of high or medium quality with `all1`. This would not be a bug, but it must be stated in the pull request.
 
 All results are reported, whatever they show.
+
+**2026-12-29, change of plan.** The computer froze in the third round of `gut_hmp`, so its speed is the median of two rounds. The CPU reaches 100 °C with 4 busy threads, so the speed of `ocean` is not measured until its cooling is checked. `scripts/ocean_lost_bins.py` follows the sequence of the ocean bins from one version to the other (`results/real/ocean_lost_bins.txt`).
