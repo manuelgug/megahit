@@ -7,6 +7,7 @@ import numpy as np
 END, LEFT, MINBREAK, MINQ, BIN = 200, 500, 3, 5, 100
 p = argparse.ArgumentParser(); p.add_argument('contigs'); p.add_argument('hifi'); p.add_argument('out')
 p.add_argument('--threads', type=int, default=16); p.add_argument('--control', type=int, default=0); p.add_argument('--minimap2', default='minimap2')
+p.add_argument('--per-contig', help='also write name, length, testable bases and false joins of every contig to this file')
 A = p.parse_args()
 
 def fasta(f):
@@ -79,6 +80,9 @@ def score(seqs, fa):
 seqs = {n: s for n, s in fasta(A.contigs).items() if len(s) >= 1000}
 fa = A.out + '.ge1000.fa'; open(fa, 'w').writelines(f'>{n}\n{s}\n' for n, s in seqs.items())
 R, cuts, depth, off, L = score(seqs, fa)
+if A.per_contig:
+    with open(A.per_contig, 'w') as o:
+        for n in seqs: o.write(f'{n}\t{L[n]}\t{int((depth[off[n] + END:off[n] + L[n] - END] >= 3).sum())}\t{len(cuts.get(n, []))}\n')
 if A.control:
     random.seed(1); ok = [n for n in seqs if n not in cuts and L[n] >= 5000 and depth[off[n] + 1000:off[n] + L[n] - 1000].min() >= 5]
     random.shuffle(ok); ok = ok[:2 * A.control]; C = {n: s for n, s in seqs.items() if n not in set(ok)}; true = {}

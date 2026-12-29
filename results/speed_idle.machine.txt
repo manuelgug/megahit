@@ -108,3 +108,12 @@ powersave
 igzip
 pigz
 g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+== 20261229_ocean threads=16 repeats=2 (bench_resume.sh)
+CPU(s):                                  16
+Model name:                              Intel(R) Core(TM) i7-10700K CPU @ 3.80GHz
+CPU(s) scaling MHz:                      86%
+CPU max MHz:                             5100.0000
+CPU min MHz:                             800.0000
+Mem:              62           9          40           1          13          53
+powersave
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
