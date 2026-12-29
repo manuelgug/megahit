@@ -46,4 +46,4 @@ HiFi reads are a sample of the community, not the full truth. Rare species are n
 
 All results are reported, whatever they show.
 
-**2026-12-29, change of plan.** The computer froze in the third round of `gut_hmp`, so its speed is the median of two rounds. The CPU reaches 100 °C with 4 busy threads, so the speed of `ocean` is not measured until its cooling is checked. `scripts/ocean_lost_bins.py` follows the sequence of the ocean bins from one version to the other (`results/real/ocean_lost_bins.txt`).
+**2026-12-29, change of plan.** The computer froze in the third round of `gut_hmp`, so its speed is the median of two rounds. The CPU reaches 100 °C with 4 busy threads, so the speed of `ocean` is measured with `scripts/bench_resume.sh`, which skips finished runs after a crash and records temperature and throttled time. `scripts/ocean_lost_bins.py` follows the sequence of the ocean bins from one version to the other (`results/real/ocean_lost_bins.txt`).
