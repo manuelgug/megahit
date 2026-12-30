@@ -25,7 +25,7 @@ Upstream merged #405 (graph cleaning) and #406 (`iterate`) on 2026-12-23. Everyt
 
 The last three columns are the share of a whole run that each topic saves. The CPU overheated and throttled for 7-9% of the ocean runs, about equally in all versions.
 
-**`pr/assembly` is not worth it any more.** #405 took its gain. Timed one by one with 1 thread, none of its commits is more than about 1% faster than upstream, and the second one is 7-9% slower until the third makes up for it (`results/pr2_commits_1thread.txt`).
+**`pr/assembly` gains little now** (-0.7 to +1.4% of a whole run), because #405 made most of the difference. It is kept as a pull request, with these numbers in its description. Timed one by one with 1 thread, none of its commits is more than about 1% faster than upstream, and the second one is 7-9% slower until the third makes up for it (`results/pr2_commits_1thread.txt`).
 
 ## Real metagenomes (method and plan: REAL_DATA.md)
 Upstream -> all four, judged with HiFi reads of the same sample:
